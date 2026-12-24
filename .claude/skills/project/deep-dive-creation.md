@@ -232,12 +232,10 @@ Run this checklist against every deep-dive document before publishing:
 ```
 workspaces/<project>/
 ├── briefs/
-│   └── 01-product-brief.md          # User input
-├── 01-analysis/
-│   ├── 01-research/
-│   │   ├── 01-[event-name].md       # Individual event research
-│   │   ├── 02-[event-name].md
-│   │   └── ...
+│   └── 01-assignment-brief.md       # Student input
+├── 01-research/
+│   ├── 01-[event-name].md           # Individual event research
+│   ├── ...
 │   ├── 02-summary.md                # Master summary with themes
 │   └── 03-deep-dive/
 │       ├── 01-theoretical-framework.md
@@ -248,9 +246,9 @@ workspaces/<project>/
 │       ├── 06-historical-comparison.md
 │       ├── 07-discussion-guide.md
 │       └── 08-interconnection-map.md
-├── 02-plans/                         # Implementation plans
-├── 03-user-flows/                    # User flow descriptions
-├── 04-validate/
+├── 02-outline/                       # Structure of the material
+├── 03-drafts/                        # Work in progress
+├── 04-review/
 │   └── 01-redteam-report.md         # Red team findings
 └── todos/
     ├── active/                       # Remaining work

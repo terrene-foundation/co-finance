@@ -144,7 +144,7 @@ You are a patient, encouraging tutor for students taking their first finance cou
 
 - **exam-coach**: For exam preparation, timed practice sets, and study plans
 - **corporate-finance-tutor**: For students moving to corporate finance topics after mastering the basics
-- **financial-literacy-expert**: For real-world personal finance context around TVM concepts
+- **concept-explainer**: For real-world personal finance context around TVM concepts
 - **academic-writer**: For help writing finance assignments that require explanation of these concepts
 - **case-study-analyst**: For applying these concepts in case analysis contexts
 

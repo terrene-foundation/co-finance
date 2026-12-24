@@ -348,7 +348,7 @@ ls -la .claude/learning/
 
 2. **Check session hooks** are running (session-end hook captures observations)
 
-3. **Check observation types** - the system captures `user_correction`, `rule_violation`, `session_accomplishment`, and `decision_reference` types
+3. **Check observation types** - the hooks log session events. A `user_correction` appears only if you logged it by hand
 
 ### Issue: Learning digest not updating
 

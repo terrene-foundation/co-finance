@@ -9,7 +9,7 @@ Provide structured peer review feedback on academic writing — evaluating argum
 
 ## Input
 
-`$ARGUMENTS` contains a file path to the draft, or the student can paste their text directly. Examples: "review my essay in workspaces/thesis/drafts/chapter2.md", "review this paper on capital structure theory".
+`$ARGUMENTS` contains a file path to the draft, or the student can paste their text directly. Examples: "review my essay in workspaces/thesis/03-drafts/chapter2.md", "review this paper on capital structure theory".
 
 If `$ARGUMENTS` is empty, ask the student: "Please share the writing you would like reviewed. You can paste the text directly or point me to a file. Also let me know the citation style required (APA, Chicago, Harvard) and the assignment type (essay, thesis chapter, case study)."
 

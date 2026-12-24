@@ -123,7 +123,7 @@ def get_intraday_bars(ticker: str, date: str,
     df.set_index("timestamp", inplace=True)
     return df
 
-intraday = get_intraday_bars("AAPL", "2024-06-15", interval_minutes=5)
+intraday = get_intraday_bars("AAPL", "2024-06-14", interval_minutes=5)
 print(f"Fetched {len(intraday)} intraday bars")
 ```
 

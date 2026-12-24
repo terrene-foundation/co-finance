@@ -15,7 +15,7 @@ If `$ARGUMENTS` is empty, ask the student: "What topic or question would you lik
 
 ## Workspace Resolution
 
-1. If a workspace is active, output goes to `workspaces/<project>/research/`
+1. If a workspace is active, output goes to `workspaces/<project>/01-research/`
 2. Otherwise, present the output directly to the student
 
 ## Workflow
@@ -93,12 +93,12 @@ Relevance: How this source contributes to the student's research question.
 ## Output
 
 If writing to workspace, create these files:
-- `research/01-research-question.md` — Refined question with scope
-- `research/02-source-plan.md` — Types of sources needed and search strategy
-- `research/03-source-evaluation.md` — CRAAP evaluations for each source
-- `research/04-thematic-analysis.md` — Sources organized by theme
-- `research/05-synthesis.md` — Narrative synthesis of findings
-- `research/06-annotated-bibliography.md` — Formatted annotated bibliography
+- `01-research/01-research-question.md` — Refined question with scope
+- `01-research/02-source-plan.md` — Types of sources needed and search strategy
+- `01-research/03-source-evaluation.md` — CRAAP evaluations for each source
+- `01-research/04-thematic-analysis.md` — Sources organized by theme
+- `01-research/05-synthesis.md` — Narrative synthesis of findings
+- `01-research/06-annotated-bibliography.md` — Formatted annotated bibliography
 
 ## Agent Team
 

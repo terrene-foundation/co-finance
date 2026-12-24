@@ -100,7 +100,4 @@ For each violation:
 
 ## Related Agents
 
-- **intermediate-reviewer**: For broader quality review
-- **security-reviewer**: Escalate sensitivity findings
-- **care-expert**: Verify CARE terminology accuracy
-- **eatp-expert**: Verify EATP terminology accuracy
+- **peer-reviewer**: For broader quality review

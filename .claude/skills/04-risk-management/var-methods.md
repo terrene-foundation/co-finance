@@ -61,7 +61,7 @@ def historical_var(returns: pd.Series, confidence_level: float = 0.95,
     }
 
 # Example
-spy = yf.download("SPY", period="5y", auto_adjust=True)["Close"]
+spy = yf.download("SPY", period="5y", auto_adjust=True)["Close"]["SPY"]
 returns = spy.pct_change().dropna()
 
 var_95 = historical_var(returns, 0.95, 1_000_000)
@@ -130,7 +130,7 @@ def portfolio_parametric_var(weights: np.ndarray, returns_df: pd.DataFrame,
 
     Args:
         weights: Portfolio weights
-        returns_df: DataFrame of asset returns
+        returns_df: DataFrame of asset returns (columns in the same order as weights)
         confidence_level: VaR confidence level
         portfolio_value: Portfolio value
 
@@ -150,7 +150,8 @@ def portfolio_parametric_var(weights: np.ndarray, returns_df: pd.DataFrame,
     var_dollar = var_pct * portfolio_value
 
     # Component VaR: how much each asset contributes to total VaR
-    marginal_var = np.dot(cov_matrix, weights) / port_std * (-z)
+    # (the parts add up to the portfolio VaR)
+    marginal_var = np.dot(cov_matrix, weights) / port_std * (-z) - mean_returns
     component_var = weights * marginal_var
 
     return {
@@ -233,6 +234,7 @@ def multi_asset_mc_var(returns_df: pd.DataFrame, weights: np.ndarray,
     """Monte Carlo VaR for a multi-asset portfolio using Cholesky decomposition.
 
     Uses correlated random draws to maintain the correlation structure.
+    The columns of returns_df must be in the same order as weights.
     """
     mean_returns = returns_df.mean().values * time_horizon
     cov_matrix = returns_df.cov().values * time_horizon
@@ -310,11 +312,11 @@ def scale_var(one_day_var: float, target_days: int,
     else:
         raise ValueError("Only 'sqrt' method implemented")
 
-# Scale 1-day VaR to 10-day (Basel regulatory standard)
-var_1d = var_95["var_dollar"]
+# Scale 1-day VaR to 10-day (Basel II used a 10-day VaR at 99% confidence)
+var_1d = var_99["var_dollar"]
 var_10d = scale_var(var_1d, 10)
-print(f"1-day 95% VaR: ${var_1d:,.0f}")
-print(f"10-day 95% VaR: ${var_10d:,.0f}")
+print(f"1-day 99% VaR: ${var_1d:,.0f}")
+print(f"10-day 99% VaR: ${var_10d:,.0f}")
 ```
 
 ## VaR Backtesting
@@ -368,17 +370,15 @@ def backtest_var(returns: pd.Series, confidence_level: float = 0.95,
 
     # Kupiec POF (Proportion of Failures) test
     p = 1 - confidence_level
-    if exceedances > 0 and exceedances < n_test:
-        lr_pof = -2 * (
-            n_test * np.log(1 - p) + 0 * np.log(p) -  # Null hypothesis
-            (n_test - exceedances) * np.log(1 - exceedances / n_test) -
-            exceedances * np.log(exceedances / n_test)
-        )
-    else:
-        lr_pof = 0
-
+    from scipy.special import xlogy  # xlogy(0, 0) = 0
     from scipy.stats import chi2
-    kupiec_pvalue = 1 - chi2.cdf(lr_pof, df=1) if lr_pof > 0 else 1.0
+
+    non_exceedances = n_test - exceedances
+    log_l_null = xlogy(non_exceedances, 1 - p) + xlogy(exceedances, p)
+    log_l_observed = (xlogy(non_exceedances, 1 - exceedance_rate)
+                      + xlogy(exceedances, exceedance_rate))
+    lr_pof = -2 * (log_l_null - log_l_observed)
+    kupiec_pvalue = chi2.sf(lr_pof, df=1)
 
     return {
         "total_observations": n_test,

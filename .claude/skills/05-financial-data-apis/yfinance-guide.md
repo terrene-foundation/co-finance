@@ -36,8 +36,13 @@ data = ticker.history(period="1y")
 # Available intervals: 1m, 2m, 5m, 15m, 30m, 60m, 90m, 1h, 1d, 5d, 1wk, 1mo, 3mo
 
 print(data.columns.tolist())
-# ['Open', 'High', 'Low', 'Close', 'Volume'] (with auto_adjust=True)
-# ['Open', 'High', 'Low', 'Close', 'Adj Close', 'Volume'] (with auto_adjust=False)
+# ticker.history: ['Open', 'High', 'Low', 'Close', 'Volume', 'Dividends', 'Stock Splits']
+
+# yf.download gives two-level columns, also for one ticker: ('Close', 'AAPL'), ...
+# Get one price series:
+data = yf.download("AAPL", period="1y", auto_adjust=True)
+close = data["Close"]["AAPL"]
+# Or ask for simple columns: yf.download("AAPL", period="1y", multi_level_index=False)
 ```
 
 ### Multiple Tickers
@@ -48,8 +53,10 @@ tickers = ["AAPL", "MSFT", "GOOGL", "AMZN", "META"]
 # Download all at once (more efficient than individual calls)
 data = yf.download(tickers, period="1y", auto_adjust=True)
 
-# Access specific columns
-close_prices = data["Close"]
+# yfinance sorts the columns by ticker name, not in the order of your list.
+# Use [tickers] to get your order back. This is important when you
+# combine prices with a list of weights or use .values.
+close_prices = data["Close"][tickers]
 volumes = data["Volume"]
 
 # Access specific ticker
@@ -375,7 +382,7 @@ def throttled_download(tickers: list, **kwargs) -> dict:
 
 ## Common Pitfalls
 
-1. **Using `auto_adjust=False` for calculations**: Always use `auto_adjust=True` for return calculations. The unadjusted "Close" column does not account for splits and dividends.
+1. **Using `auto_adjust=False` for calculations**: Always use `auto_adjust=True` for return calculations. The unadjusted "Close" column already includes splits, but not dividends.
 
 2. **Assuming `info` dictionary keys always exist**: Many fields in `.info` are optional and may return `None`. Always use `.get()` with defaults.
 
@@ -383,7 +390,7 @@ def throttled_download(tickers: list, **kwargs) -> dict:
 
 4. **Downloading too frequently**: yfinance has undocumented rate limits. Cache data locally and only re-download when stale.
 
-5. **Trusting `info` values blindly**: The `info` dictionary can contain cached or stale values. For critical applications, verify against the exchange or a paid provider.
+5. **Trusting `info` values blindly**: The unit of `dividendYield` depends on the version: 0.4% can appear as 0.004 or as 0.4. Calculate `dividendRate` / price instead. The `info` dictionary can contain cached or stale values. For critical applications, verify against the exchange or a paid provider.
 
 6. **Not checking for empty DataFrames**: `yf.download()` returns an empty DataFrame for invalid tickers without raising an error. Always check `data.empty` before processing.
 

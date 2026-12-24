@@ -126,6 +126,11 @@ Model Tier: Balanced (Sonnet-class)
 - `international-finance-analyst` — Current events analysis for class discussion
 - `educational-deep-dive-creator` — Educational deep-dive materials
 
+**Maintenance** (2 agents):
+
+- `claude-code-architect` — Checks the setup files
+- `gold-standards-validator` — Naming and licensing checks
+
 ### Routing Rules
 
 | Task Type                | Routed To             | Rationale                                  |
@@ -146,7 +151,7 @@ Model Tier: Balanced (Sonnet-class)
 
 ### Reference: COC Example
 
-COC defines 29 agents across seven development phases. COL-F defines 24 agents across five categories. The key difference: COL-F agents must _teach_ as they work (like COR), not just execute. Every interaction follows progressive difficulty: intuition first, then formula, then worked example.
+COC defines 29 agents across seven development phases. COL-F defines 26 agents: 24 for students and 2 for maintenance. The key difference: COL-F agents must _teach_ as they work (like COR), not just execute. Every interaction follows progressive difficulty: intuition first, then formula, then worked example.
 
 ---
 
@@ -166,7 +171,7 @@ COC defines 29 agents across seven development phases. COL-F defines 24 agents a
 
 ```
 CLAUDE.md (loaded every session)
-├── Rules (13 files — enforcement boundaries)
+├── Rules (15 files — enforcement boundaries)
 │   ├── academic-integrity.md — No fabrication, proper disclosure
 │   ├── financial-accuracy.md — Precision, nominal/real, source verification
 │   ├── disclaimer-compliance.md — Performance disclaimers, regulatory compliance
@@ -175,7 +180,7 @@ CLAUDE.md (loaded every session)
 │   ├── academic-writing.md — Structure, argument quality
 │   ├── research-standards.md — Methodology, evidence requirements
 │   ├── learning-pedagogy.md — Progressive difficulty, Bloom's taxonomy
-│   └── [5 more operational rules]
+│   └── [7 more operational rules]
 ├── Skills (20 directories — deep reference)
 │   ├── 01-financial-instruments through 05-financial-data-apis
 │   ├── 07-regulatory-framework through 12-fnce101-foundations
@@ -183,8 +188,11 @@ CLAUDE.md (loaded every session)
 │   └── project/ (workspace-specific)
 └── Workspace context (per assignment/course)
     ├── briefs/ — Assignment requirements
-    ├── 01-analysis/ — Research and data
+    ├── 01-research/ — Research and data
+    ├── 02-outline/ — Structure
     ├── 03-drafts/ — Work in progress
+    ├── 04-review/ — Feedback
+    ├── 05-output/ — Final version
     └── todos/ — Task tracking
 ```
 
@@ -234,8 +242,8 @@ Anti-amnesia injection (fires every user interaction via user-prompt-rules-remin
 
 | Hook                            | What It Enforces                                   |
 | ------------------------------- | -------------------------------------------------- |
-| `validate-citations.js`         | Citations must be real and properly formatted      |
-| `validate-disclaimer.js`        | Performance data must include required disclaimers |
+| `validate-citations.js`         | Warns when academic text has no citations          |
+| `validate-disclaimer.js`        | Warns when financial text has no disclaimer        |
 | `user-prompt-rules-reminder.js` | Re-injects critical rules every interaction        |
 | `session-start.js`              | Loads workspace context and rules at session start |
 | `session-end.js`                | Captures learning observations                     |
@@ -264,7 +272,7 @@ Enforcement layers:
 
 ### Reference: COC Example
 
-COC classifies 9 rule files (soft) and 9 hook scripts (hard). COL-F classifies 13 rule files with 5 hard enforcement hooks. The anti-amnesia hook fires on every user message, re-injecting financial accuracy and disclaimer rules. Defense in depth follows the COC pattern: critical rules have 5+ independent enforcement layers.
+COC classifies 9 rule files (soft) and 9 hook scripts (hard). COL-F classifies 15 rule files with 7 hooks. The anti-amnesia hook fires on every user message, re-injecting financial accuracy and disclaimer rules. Defense in depth follows the COC pattern: critical rules have 5+ independent enforcement layers.
 
 ---
 
@@ -296,7 +304,9 @@ COC classifies 9 rule files (soft) and 9 hook scripts (hard). COL-F classifies 1
 | `/case`       | Case study analysis                    | Framework application check    |
 | `/formula`    | Formula quick reference                | None (reference)               |
 | `/challenge`  | Stress-test arguments                  | Weaknesses identified          |
-| `/checkpoint` | Review learning progress               | Knowledge assessment           |
+| `/redteam`    | Stress-test with a team of agents      | Weaknesses identified          |
+| `/learn`      | Save what was learned                  | **Student approves**           |
+| `/deliver`    | Prepare the final file                 | Student confirms               |
 
 ### Approval Gates
 
@@ -310,7 +320,7 @@ COC classifies 9 rule files (soft) and 9 hook scripts (hard). COL-F classifies 1
 
 ### Reference: COC Example
 
-COC defines a 7-phase workflow with 4 quality gates and 20 slash commands. COL-F defines a 6-phase workflow (analyze, plan, execute, review, learn, deliver) with 5 gates and 22 commands (12 specialty). The principles are identical: evidence-based completion, mandatory review before submission, structured approval.
+COC defines a 7-phase workflow with 4 quality gates and 20 slash commands. COL-F defines a 6-phase workflow (analyze, plan, execute, review, learn, deliver) with 5 gates and 23 commands. The principles are identical: evidence-based completion, mandatory review before submission, structured approval.
 
 ---
 
@@ -337,7 +347,7 @@ COC defines a 7-phase workflow with 4 quality gates and 20 slash commands. COL-F
 | New formula reference         | 0.6                  | 3+ lookups           | User approval |
 | New practice problem template | 0.6                  | 3+ requests          | User approval |
 
-**Note**: Confidence thresholds are RECOMMENDED targets. The L5 pipeline captures observations via `session-end.js` and proposes patterns; the user approves or rejects during `/checkpoint`.
+**Note**: Confidence thresholds are RECOMMENDED targets. The L5 pipeline captures observations via `session-end.js` and proposes patterns; the user approves or rejects during `/learn`.
 
 ### Knowledge Curation
 
@@ -390,13 +400,13 @@ The structural mapping from COC to COL-F is complete:
 | Amnesia              | AI forgets coding conventions | AI forgets course/assignment context                                                 |
 | Convention Drift     | Follows internet patterns     | Follows generic finance conventions                                                  |
 | Safety Blindness     | Skips security checks         | Skips disclaimers, fabricates sources                                                |
-| Layer 1 Agents       | 29 development specialists    | 24 finance/academic specialists                                                      |
+| Layer 1 Agents       | 29 development specialists    | 26 finance/academic specialists                                                      |
 | Layer 2 Context      | CLAUDE.md + 25 skill dirs     | CLAUDE.md + 20 skill dirs                                                            |
-| Layer 3 Guardrails   | 8 rules + 8 hooks             | 13 rules + 5 hooks                                                                   |
-| Layer 4 Instructions | 7-phase dev workflow          | 6-phase academic workflow (analyze, plan, execute, review, learn, deliver) + 12 cmds |
+| Layer 3 Guardrails   | 8 rules + 8 hooks             | 15 rules + 7 hooks                                                                   |
+| Layer 4 Instructions | 7-phase dev workflow          | 6-phase academic workflow (analyze, plan, execute, review, learn, deliver)           |
 | Layer 5 Learning     | Code pattern evolution        | Concept difficulty + study evolution                                                 |
 
-Unlike CO for Compliance (a structural sketch), COL-F is a running implementation with 24 agents, 20 skill directories, 13 rules, 5 hooks, and 21 commands deployed for active use in finance education.
+Unlike CO for Compliance (a structural sketch), COL-F is a running implementation with 26 agents, 20 skill directories, 15 rules, 7 hooks, and 23 commands deployed for active use in finance education.
 
 ---
 
@@ -404,7 +414,7 @@ Unlike CO for Compliance (a structural sketch), COL-F is a running implementatio
 
 ### Layer 1 (Intent)
 
-- [x] At least 2 agent specializations defined (24 agents across 5 categories)
+- [x] At least 2 agent specializations defined (26 agents)
 - [x] Each agent carries domain-specific institutional knowledge
 - [x] Routing rules documented and explicit
 
@@ -417,22 +427,22 @@ Unlike CO for Compliance (a structural sketch), COL-F is a running implementatio
 
 ### Layer 3 (Guardrails)
 
-- [x] Rules classified as critical vs advisory (13 rules)
-- [x] Hard enforcement implemented for critical rules (5 hooks)
+- [x] Rules classified as critical vs advisory (15 rules)
+- [x] Hard enforcement implemented for critical rules (7 hooks)
 - [x] Anti-amnesia mechanism fires every interaction (user-prompt-rules-reminder.js)
 - [x] Defense in depth for highest-risk rules (disclaimer compliance has 5 layers)
 
 ### Layer 4 (Instructions)
 
-- [x] Structured workflow with at least 2 phases (6 phases + 12 specialty commands)
-- [x] At least 1 approval gate requiring human judgment (4 gates)
+- [x] Structured workflow with at least 2 phases (6 phases, 23 commands)
+- [x] At least 1 approval gate requiring human judgment (5 gates)
 - [x] Evidence requirements defined for completion claims
 
 ### Layer 5 (Learning)
 
 - [x] Observation mechanism capturing patterns (session-end.js, JSONL logging)
 - [x] Human approval required before pattern formalization
-- [x] Knowledge base management capabilities available (checkpoint, evolve commands)
+- [x] Knowledge base management capabilities available (/learn)
 
 ### Principle 8 (Authentic Voice)
 

@@ -37,7 +37,7 @@ Specify scope: audit everything, or target a specific artifact type or file.
 | ---------------------------- | ------------------------ |
 | Audit execution              | claude-code-architect    |
 | Standards compliance         | gold-standards-validator |
-| Cross-reference verification | intermediate-reviewer    |
+| Cross-reference verification | peer-reviewer    |
 
 ## Completion Evidence
 

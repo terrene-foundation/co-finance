@@ -2,7 +2,7 @@
 
 Workspaces are project records for academic work. The `briefs/` directory is the **only place students write** — everything else is agent output.
 
-Read `.claude/` freely but never write to it except `.claude/agents/project/` and `.claude/skills/project/`.
+Read `.claude/` freely but never write to it. Exception: `/learn` may write there after the student approves.
 
 ## Phase Contract
 
@@ -15,8 +15,9 @@ Each phase has a human gate — do not proceed without student approval.
 | 01    | `/analyze`   | `01-research/`, `02-outline/`, `sources/`  | Student review    |
 | 02    | `/todos`     | `todos/active/`                            | Student approval  |
 | 03    | `/assignment`| `03-drafts/`, `todos/completed/`           | Draft review      |
-| 04    | `/challenge` | `04-review/`                               | Student review    |
-| 05    | Final        | `05-final/`                                | Student sign-off  |
+| 04    | `/challenge` | `04-review/`, `05-output/`                 | Student review    |
+| 05    | `/learn`     | `.claude/` (not the workspace)             | Student approval  |
+| 06    | `/deliver`   | `05-output/`                               | Student sign-off  |
 
 Additional: `/ws` (status dashboard), `/wrapup` (save session notes before ending).
 
@@ -40,6 +41,6 @@ Copy `workspaces/_template/` to start a new workspace.
 - `02-outline/` — paper/project outline and structure
 - `03-drafts/` — working drafts of sections
 - `04-review/` — peer review feedback, argument analysis
-- `05-final/` — final polished deliverables
+- `05-output/` — final polished deliverables
 - `sources/` — collected source materials and references
 - `todos/` — task tracking (sections to write, sources to find)

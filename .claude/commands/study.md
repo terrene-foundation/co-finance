@@ -24,7 +24,7 @@ Route to the appropriate course tutor based on the topic:
 | International finance, FX, balance of payments | **international-finance-tutor** | Exchange rates, PPP, interest rate parity, currency crises |
 | All other topics (portfolio theory, derivatives, risk) | **fmi-tutor** | CAPM, Black-Scholes, VaR, efficient frontier |
 
-Always also engage the **concept-explainer** (financial-literacy-expert) to ensure plain-language explanations and analogies are included.
+Always also engage the **concept-explainer** to ensure plain-language explanations and analogies are included.
 
 ## Study Guide Structure
 
@@ -78,10 +78,10 @@ Generate the study guide in this order:
 ## Agent Team
 
 - Appropriate **course tutor** (based on routing above)
-- **financial-literacy-expert** (concept-explainer) — plain-language explanations and analogies
-- **quantitative-analyst** — verify formula accuracy and numerical examples
+- **concept-explainer** — plain-language explanations and analogies
+- **coursework-analyst** — verify formula accuracy and numerical examples
 
 ## Skill References
 
 - Relevant module from `.claude/skills/` based on topic area
-- `19-formula-reference/` for formula quick-reference data (if populated)
+- `19-formula-reference/` for formula quick-reference data

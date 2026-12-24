@@ -95,6 +95,8 @@ Observations are **raw data points** captured during sessions:
 | `error_occurrence`       | Errors encountered                  |
 | `error_fix`              | How errors were resolved            |
 
+**Corrections are not logged automatically.** No hook saves what you type. If you want `/learn` to use a correction, log it by hand with `observation-logger.js`.
+
 ### Observation Storage
 
 Observations are stored **per-project** in `<project>/.claude/learning/`:
@@ -317,7 +319,7 @@ Learning data is stored **per-project** (not globally):
 
 The learning system captures data automatically during your sessions:
 
-1. **Hooks capture observations** - Session hooks log `user_correction`, `rule_violation`, `session_accomplishment`, and `decision_reference` observations as they occur.
+1. **Hooks capture observations** - Session hooks log facts about the session. They do not log what you type; log a correction by hand (see "Manual Input").
 2. **Digest builder aggregates** - `digest-builder.js` processes observations into a structured summary in `learning-digest.json`.
 3. **`/codify` produces artifacts** - When you run `/codify`, it reads the digest, applies LLM semantic analysis, and creates or updates real skills, rules, and agents.
 

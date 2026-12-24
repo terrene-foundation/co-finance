@@ -75,11 +75,11 @@ I^2 > 75% indicates substantial heterogeneity -- the studies are not measuring t
 
 Weighted average = (4.00 x 2.1 + 11.11 x 0.8 + 1.23 x 3.2 + 6.25 x 1.5) / (4.00 + 11.11 + 1.23 + 6.25)
 
-= (8.40 + 8.89 + 3.94 + 9.38) / 22.59
+= (8.40 + 8.89 + 3.95 + 9.38) / 22.60
 
-= 30.61 / 22.59 = **1.36%**
+= 30.62 / 22.60 = **1.35%** (calculated with unrounded weights)
 
-**Interpretation**: Across four studies, the average abnormal return around dividend increase announcements is approximately 1.36%, weighted by study precision.
+**Interpretation**: Across four studies, the average abnormal return around dividend increase announcements is approximately 1.35%, weighted by study precision.
 
 ## Systematic Reviews
 

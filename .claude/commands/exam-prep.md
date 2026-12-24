@@ -137,11 +137,11 @@ Include practical advice:
 
 - **exam-coach** — Study plan design, problem generation, weak area analysis
 - Appropriate **course tutor** — Domain expertise and problem verification
-- **quantitative-analyst** — Verify all solutions and calculations
-- **financial-literacy-expert** — Conceptual explanations for weak areas
+- **coursework-analyst** — Verify all solutions and calculations
+- **concept-explainer** — Conceptual explanations for weak areas
 
 ## Skill References
 
 - `17-exam-preparation/` — Exam preparation strategies
-- `19-formula-reference/` — Formula quick reference (if populated)
+- `19-formula-reference/` — Formula quick reference
 - Relevant domain module from `.claude/skills/` based on course topics

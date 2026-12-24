@@ -105,10 +105,10 @@ for name, value in greeks.items():
 
 ### Theta
 
-- **Always negative for long options**: Time decay erodes option value.
+- **Usually negative for long options**: Time decay erodes option value. Exception: a European put that is deep in the money can have positive theta.
 - **Accelerates near expiration**: Theta increases as time to expiration decreases.
 - **Highest ATM**: ATM options lose the most time value per day.
-- **Theta-gamma tradeoff**: Long gamma = negative theta. Short gamma = positive theta.
+- **Theta-gamma tradeoff**: Long gamma usually means negative theta. Short gamma usually means positive theta.
 
 ### Vega
 
@@ -387,7 +387,7 @@ for g in ["delta", "gamma", "theta", "vega", "rho"]:
 
 ## Common Pitfalls
 
-1. **Ignoring gamma near expiration**: ATM gamma explodes near expiration. A delta-neutral position can become wildly directional with a small price move. This is the most dangerous period for short gamma positions.
+1. **Ignoring gamma near expiration**: ATM gamma becomes very large near expiration. A delta-neutral position can get a large delta after a small price move. This is the most dangerous period for short gamma positions.
 
 2. **Treating vega as constant across strikes**: Implied volatility varies by strike (the volatility smile/skew). Each option in a portfolio has different implied vol and different vega exposure. Aggregate vega is an approximation.
 
@@ -397,7 +397,7 @@ for g in ["delta", "gamma", "theta", "vega", "rho"]:
 
 5. **Forgetting second-order effects**: A delta-neutral, vega-neutral portfolio may still have gamma, vanna (d-delta/d-vol), or volga (d-vega/d-vol) exposure. These second-order effects matter in volatile markets.
 
-6. **Not accounting for discrete dividends**: Black-Scholes Greeks assume continuous dividends. For stocks with discrete dividends, delta can jump on ex-dividend dates, and early exercise of American calls may be optimal.
+6. **Not accounting for discrete dividends**: The basic Black-Scholes model assumes no dividends. The extended model assumes a continuous dividend yield. For stocks with discrete dividends, delta can jump on ex-dividend dates, and early exercise of American calls may be optimal.
 
 ## Cross-References
 

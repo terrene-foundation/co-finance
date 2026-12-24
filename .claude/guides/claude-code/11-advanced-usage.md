@@ -551,8 +551,6 @@ steps:
         --json-schema review_schema.json
 ```
 
-For deep coverage of multi-instance review, see [Guide 15 - Prompt Engineering](15-prompt-engineering.md), Part 6.
-
 ### Pre-Commit Hooks
 
 Integrate with git pre-commit:

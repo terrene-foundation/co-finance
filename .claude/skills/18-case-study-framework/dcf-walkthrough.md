@@ -171,11 +171,13 @@ A DCF is only as good as its assumptions. Always test how the valuation changes 
 
 | WACC \ g | 2% | 3% | 4% |
 |----------|------|------|------|
-| **8%** | $2,700M | $3,200M | $4,000M |
-| **9%** | $2,200M | $2,468M | $2,850M |
-| **10%** | $1,850M | $2,050M | $2,300M |
+| **8%** | $2,560M | $2,990M | $3,640M |
+| **9%** | $2,170M | $2,470M | $2,890M |
+| **10%** | $1,890M | $2,100M | $2,390M |
 
-**Insight**: The valuation is highly sensitive to both WACC and the terminal growth rate. A 1% change in WACC shifts the value by approximately $400M. This illustrates why stating a point estimate without a sensitivity range is misleading.
+(Values are rounded to the nearest $10M.)
+
+**Insight**: The valuation is highly sensitive to both WACC and the terminal growth rate. With 3% terminal growth, a WACC of 8% instead of 9% adds about $520M, and a WACC of 10% takes away about $370M. This illustrates why stating a point estimate without a sensitivity range is misleading.
 
 ## Terminal Value: A Warning
 

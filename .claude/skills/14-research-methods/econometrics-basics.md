@@ -191,15 +191,15 @@ Market model estimates: alpha = 0.0002, beta = 1.1
 
 | Day | Actual Return | Market Return | Expected Return | Abnormal Return |
 |-----|--------------|---------------|-----------------|-----------------|
-| -1 | 0.8% | 0.3% | 0.05% | 0.75% |
+| -1 | 0.8% | 0.3% | 0.35% | 0.45% |
 | 0 | 2.1% | 0.1% | 0.13% | 1.97% |
 | +1 | 0.5% | -0.2% | -0.20% | 0.70% |
 
-CAR[-1,+1] = 0.75% + 1.97% + 0.70% = **3.42%**
+CAR[-1,+1] = 0.45% + 1.97% + 0.70% = **3.12%**
 
-If SE(CAR) = 0.80%, then t = 3.42 / 0.80 = **4.28** (highly significant).
+If SE(CAR) = 0.80%, then t = 3.12 / 0.80 = **3.90** (highly significant).
 
-**Interpretation**: The market reacted positively to the dividend increase, with a cumulative abnormal return of 3.42% over three days.
+**Interpretation**: The market reacted positively to the dividend increase, with a cumulative abnormal return of 3.12% over three days.
 
 ## Common Mistakes
 

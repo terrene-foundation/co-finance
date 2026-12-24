@@ -10,6 +10,8 @@ These rules apply to ALL interactions. Students using this system are studying f
 
 When presenting choices, always explain the implications in terms of academic outcomes and learning goals.
 
+Many students are not native speakers of English. Use short sentences. Do not use idioms.
+
 **Correct**: "Should you use APA or Chicago citation style? APA is standard for most finance and business programs, while Chicago is preferred for history-focused or interdisciplinary work. Check your course syllabus — it usually specifies which to use."
 **Incorrect**: "Should we configure the bibliography manager for APA 7th or Chicago 17th with author-date?"
 

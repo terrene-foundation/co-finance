@@ -1,6 +1,6 @@
 ---
 name: api-comparison
-description: "Financial data API comparison covering yfinance, Polygon.io, Alpha Vantage, FRED, Quandl, and IEX Cloud with pricing, rate limits, data quality, coverage, and licensing. Use when asking about 'API comparison', 'which data API', 'data provider comparison', 'yfinance vs Polygon', 'free market data', 'real-time data API', 'financial data source', 'data quality', 'API pricing', 'rate limits', or 'data licensing'."
+description: "Financial data API comparison covering yfinance, Polygon.io, Alpha Vantage, FRED, and Quandl with pricing, rate limits, data quality, coverage, and licensing. Use when asking about 'API comparison', 'which data API', 'data provider comparison', 'yfinance vs Polygon', 'free market data', 'real-time data API', 'financial data source', 'data quality', 'API pricing', 'rate limits', or 'data licensing'."
 ---
 
 # Financial Data API Comparison
@@ -16,7 +16,6 @@ Side-by-side comparison of major financial data providers for Python development
 | Alpha Vantage             | 25 req/day free    | Delayed        | US + International                  | Small projects, fundamentals              |
 | FRED                      | Yes (free API key) | N/A (economic) | Economic indicators                 | Macro analysis, research                  |
 | Quandl / Nasdaq Data Link | Limited free       | No             | Alternative data, futures           | Academic, alternative data                |
-| IEX Cloud                 | Pay-per-message    | Yes            | US equities                         | Cost-effective real-time                  |
 
 ## Detailed Comparison
 
@@ -29,7 +28,6 @@ Side-by-side comparison of major financial data providers for Python development
 | Alpha Vantage | 25 req/day            | $49.99/mo       | $149.99/mo      | Custom     |
 | FRED          | Free (with API key)   | N/A             | N/A             | N/A        |
 | Quandl        | Some free datasets    | $49/mo          | Custom          | Custom     |
-| IEX Cloud     | Credits on signup     | Pay per message | Pay per message | Custom     |
 
 ### Rate Limits
 
@@ -40,7 +38,6 @@ Side-by-side comparison of major financial data providers for Python development
 | Alpha Vantage | 25 req/day            | 75-1200 req/min  | HTTP 429            |
 | FRED          | 120 req/min           | Same             | HTTP 429            |
 | Quandl        | 50 req/day            | 2000/10min       | API key based       |
-| IEX Cloud     | Credit-based          | Credit-based     | Credit depletion    |
 
 ### Data Quality and Coverage
 
@@ -51,7 +48,6 @@ Side-by-side comparison of major financial data providers for Python development
 | Alpha Vantage | 20+ years         | Adjusted                | Yes (detailed) | No       | Yes            |
 | FRED          | 50+ years         | N/A                     | N/A            | N/A      | Some intl data |
 | Quandl        | Varies by dataset | Dataset dependent       | Some           | Futures  | Varies         |
-| IEX Cloud     | 15+ years         | Adjusted                | Yes            | Limited  | No             |
 
 ### Licensing and Terms
 
@@ -62,7 +58,6 @@ Side-by-side comparison of major financial data providers for Python development
 | Alpha Vantage | Yes (paid plans)     | No                     | Required          |
 | FRED          | Yes                  | Yes (with attribution) | Required          |
 | Quandl        | Dataset dependent    | No                     | Varies            |
-| IEX Cloud     | Yes                  | With license           | Required          |
 
 ## Selection Guide
 
@@ -104,11 +99,13 @@ Side-by-side comparison of major financial data providers for Python development
 - Academic research
 - Need bulk data downloads
 
-### Use IEX Cloud when:
+### Do not use IEX Cloud
 
-- Need cost-effective real-time US equity data
-- Pay-per-use model fits better than subscription
-- Building applications with variable data needs
+IEX Cloud closed on 31 August 2024. Older books and websites still recommend it.
+
+### Polygon.io is now Massive
+
+Polygon.io changed its name to Massive (massive.com) on 30 October 2025. The old API address and the `polygon` Python package still work.
 
 ## Quick Start Examples
 

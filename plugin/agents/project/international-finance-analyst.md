@@ -115,16 +115,16 @@ When textbook predictions fail:
 
 ## Output Locations
 
-- Research files: `workspaces/<project>/01-analysis/01-research/`
-- Summary: `workspaces/<project>/01-analysis/02-summary.md`
-- Deep-dive analyses: `workspaces/<project>/01-analysis/03-deep-dive/`
+- Research files: `workspaces/<project>/01-research/`
+- Summary: `workspaces/<project>/01-research/02-summary.md`
+- Deep-dive analyses: `workspaces/<project>/01-research/03-deep-dive/`
 
 ## Related Agents
 
 - **educational-deep-dive-creator**: Hand off themes for deep-dive treatment
 - **deep-analyst**: Escalate for systemic failure analysis
-- **regulatory-compliance**: Consult on disclaimer requirements for financial data
-- **learning-outcome-auditor**: Validate educational quality of output
+- **regulatory-context**: Consult on disclaimer requirements for financial data
+- **peer-reviewer**: Validate educational quality of output
 
 ## Related Skills
 

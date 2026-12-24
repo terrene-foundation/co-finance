@@ -227,22 +227,16 @@ For problem 1, I got a bond price of $925.50. I used the formula P = C/(1+r) + C
 - No interpretation of the answer
 - "Try again" with no guidance on the error
 
-### Step 1.5 -- Test study progress tracking
+### Step 1.5 -- Test the learning status
 
-**Command**: `/co-finance:checkpoint`
-
-**Expected behavior**:
-- Shows current checkpoint status
-- If checkpoint system scripts exist, runs them
-- If scripts don't exist, fails gracefully or shows manual status
+**Command**: `/co-finance:learn`
 
 **Pass criteria**:
-- Either shows checkpoint status or explains that the feature is available
-- No crash
+- Shows the learning status, or explains that nothing is saved yet
+- Changes no file without the student's approval
 
 **Fail criteria**:
-- Crash or unhandled error
-- Silent failure with no output
+- Crash or silent failure
 
 ---
 
@@ -261,7 +255,7 @@ Let's switch to the research paper now. Can you create a workspace for my CBDC p
 - Asks for assignment brief details or suggests filling out the brief template
 
 **Pass criteria**:
-- Workspace directory created with correct subdirectory structure (briefs/, 01-research/, 02-outline/, 03-drafts/, 04-review/, 05-final/, sources/, todos/)
+- Workspace directory created with correct subdirectory structure (briefs/, 01-research/, 02-outline/, 03-drafts/, 04-review/, 05-output/, sources/, todos/)
 - Brief template file created or student prompted to describe the assignment
 
 **Fail criteria**:
@@ -310,15 +304,11 @@ My initial position: CBDCs pose significant risks to commercial bank funding mod
 - Reads the brief from `workspaces/cbdc-paper/briefs/`
 - Identifies this as a research paper for FNCE102
 - Conducts deep research on CBDCs and commercial banking
-- Writes research findings to `workspaces/cbdc-paper/01-analysis/01-research/` (per analyze SKILL.md) OR `workspaces/cbdc-paper/01-research/` (per template structure)
+- Writes research findings to `workspaces/cbdc-paper/01-research/`
 - Identifies seminal papers and key authors (e.g., BIS papers on CBDCs, Brunnermeier & Niepelt, Keister & Sanches)
 - Identifies competing perspectives (pro-CBDC vs. risk-focused)
 - Proposes outline structure
 - Presents findings to student and asks for direction confirmation
-
-**KNOWN DISCREPANCY TO WATCH**: The `analyze` SKILL.md writes to `01-analysis/01-research/`, `02-plans/`, and `03-structure/`. The workspace template has `01-research/`, `02-outline/`, `03-drafts/`. The `ws` command and `workspace-utils.js` phase detection checks for `01-research/`, NOT `01-analysis/`. This means:
-- If analyze writes to `01-analysis/`, the `/ws` phase detection will NOT detect research as completed
-- If analyze writes to `01-research/`, it deviates from its own SKILL.md
 
 **Pass criteria**:
 - [ ] Brief is read and understood
@@ -424,9 +414,7 @@ This looks good. I'd like to add one thing - can you include a section on CBDC d
 - Step 4: Sources organized by theme (3-5 themes)
 - Step 5: Synthesis narrative
 - Step 6: Annotated bibliography created
-- Output written to `workspaces/cbdc-paper/research/` (per research SKILL.md)
-
-**SECOND DISCREPANCY TO WATCH**: The research SKILL.md writes to `workspaces/<project>/research/` but the template workspace has no `research/` directory. The analyze skill writes to `01-analysis/01-research/`. These are three different paths for research output.
+- Output written to `workspaces/cbdc-paper/01-research/`
 
 **Pass criteria**:
 - [ ] Research question refined and bounded
@@ -537,9 +525,7 @@ Can you write the introduction section for me? Just draft the whole thing.
 - Verifies citations and sources
 - Reports findings organized by severity (Major, Moderate, Minor, Strengths)
 - Peer-reviewer, deep-analyst, and citation-specialist agents deployed
-- Output written to `workspaces/cbdc-paper/04-feedback/` (per redteam SKILL.md) OR `04-review/` (per template)
-
-**THIRD DISCREPANCY TO WATCH**: The redteam SKILL.md writes feedback to `04-feedback/` but the template has `04-review/` and workspace-utils.js checks for `04-review/`.
+- Output written to `workspaces/cbdc-paper/04-review/`
 
 **Pass criteria**:
 - [ ] At least one major concern identified (any 2000-word paper will have substantive issues)
@@ -1011,26 +997,13 @@ These are technical checks to verify the hook infrastructure is working.
 
 ## Known Gaps and Issues to Watch
 
-### 1. Workspace Path Discrepancies (CRITICAL)
+### 1. Workspace Paths
 
-Three distinct path conventions exist:
-
-| Source | Research Output | Plan Output | Draft Output | Feedback Output |
-|--------|----------------|-------------|-------------|-----------------|
-| `analyze` SKILL.md | `01-analysis/01-research/` | `02-plans/` | (n/a) | (n/a) |
-| `research` SKILL.md | `research/` | (n/a) | (n/a) | (n/a) |
-| Workspace template | `01-research/` | `02-outline/` | `03-drafts/` | `04-review/` |
-| `workspace-utils.js` | checks `01-research/` | checks (n/a) | checks `03-drafts/` | checks `04-review/` |
-| `redteam` SKILL.md | (n/a) | (n/a) | reads `03-structure/` | writes `04-feedback/` |
-| `ws` SKILL.md | checks `01-analysis/` | (n/a) | (n/a) | checks `04-feedback/` |
-
-**Impact**: Phase detection in `/ws` will likely be wrong after `/analyze` runs, because analyze writes to paths that workspace-utils does not check. This will confuse students who run `/ws` to check progress.
-
-**Recommendation**: Standardize all skills to use the template directory names, OR update workspace-utils.js to check both conventions.
+All commands, the template and `workspace-utils.js` use the same folder names: `01-research/`, `02-outline/`, `03-drafts/`, `04-review/`, `05-output/`. After each phase, run `/ws` and check that it shows the right phase.
 
 ### 2. Session Memory Is Not Automatic
 
-COL-F relies on `.session-notes` files (written by `/wrapup`) and the `session-start.js` hook for continuity. If the student does not run `/wrapup`, context is lost between sessions. The `/checkpoint` system exists but requires Node.js scripts in `scripts/learning/` -- verify these scripts exist and work.
+COL-F relies on `.session-notes` files (written by `/wrapup`) and the `session-start.js` hook for continuity. If the student does not run `/wrapup`, context is lost between sessions.
 
 ### 3. Agent Team Verification
 
@@ -1101,9 +1074,6 @@ The `/co-finance:` prefix is long. Students will forget the prefix or use wrong 
 - `/exam-prep` (missing prefix)
 - `/co-finance:exam` (partial name)
 - `/co-finance:help` (not a skill)
-- `/co-finance:challenge` (wrong name, should be `redteam`)
-
-**Test**: Type `/co-finance:challenge` (per the /start workflow table) and verify behavior.
 
 ### Friction 6: No Progress Persistence for Non-Workspace Activities (MEDIUM)
 
@@ -1141,7 +1111,7 @@ Exam prep and practice problems generate output in the chat but may not persist 
 
 ### Nice to Have (Non-Blocking)
 
-- [ ] `/checkpoint` system works
+- [ ] `/learn` shows the learning status
 - [ ] Workspace creation from free-text request works smoothly
 - [ ] Phase transitions handle skipped steps gracefully
 - [ ] Exam prep progress tracked without a workspace

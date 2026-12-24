@@ -130,8 +130,8 @@ Produce a structured outline for the case writeup:
 
 - **case-study-analyst** — Framework selection, systematic analysis, structured writeup
 - **academic-writer** — Argument construction, evidence integration, prose quality
-- **financial-engineer** — DCF models, valuation calculations (when quantitative analysis is needed)
-- **quantitative-analyst** — Financial ratio analysis, data verification
+- **valuation-specialist** — DCF models, valuation calculations (when quantitative analysis is needed)
+- **coursework-analyst** — Financial ratio analysis, data verification
 - Appropriate **course tutor** — Domain expertise for the case's subject area
 
 ## Skill References

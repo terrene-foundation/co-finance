@@ -117,7 +117,7 @@ Agent files MUST NOT exceed 400 lines. Extract reference material to a skill dir
 ```
 # DO: Agent (200 lines) references skill
 ## Full Documentation
-- `.claude/skills/30-claude-code-patterns/` — CC architecture reference
+- `.claude/guides/claude-code/` — CC architecture reference
 
 # DO NOT: Agent (600 lines) embeds the entire reference
 ## CC Architecture
@@ -157,6 +157,5 @@ Hooks MUST NOT attempt to understand code meaning via regex. Hooks check structu
 
 ## Cross-References
 
-- `.claude/skills/30-claude-code-patterns/` — Full CC architecture patterns
+- `.claude/guides/claude-code/` — Guide to this setup
 - `.claude/agents/claude-code-architect.md` — CC artifact specialist
-- `.claude/guides/co-setup/03-creating-components.md` — Component creation guide

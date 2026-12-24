@@ -18,14 +18,14 @@ If `$ARGUMENTS` is empty, ask the student: "Which project are you ready to deliv
 ## Workspace Resolution
 
 1. If `$ARGUMENTS` specifies a project name, use `workspaces/$ARGUMENTS/`
-2. Otherwise, use the most recently modified directory under `workspaces/` (excluding `instructions/`)
+2. Otherwise, use the most recently modified directory under `workspaces/` (excluding `_template/`)
 3. If no workspace exists, ask the student to create one first
 4. Read all files in `workspaces/<project>/briefs/` for submission requirements
 
 ## Phase Check
 
 Before proceeding, verify:
-- Phase 04 (Review) has been completed — `04-feedback/` exists and feedback has been addressed
+- Phase 04 (Review) has been completed — `04-review/` exists and feedback has been addressed
 - Finalized drafts exist in the workspace
 - If Phase 05 (Learn) was skipped, mention it: "You can still run `/learn` to capture insights from this project for future sessions."
 

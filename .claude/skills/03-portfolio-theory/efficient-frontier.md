@@ -28,7 +28,9 @@ def get_portfolio_data(tickers: list, period: str = "5y") -> tuple:
     Returns:
         Tuple of (mean_returns, cov_matrix, tickers)
     """
-    data = yf.download(tickers, period=period, auto_adjust=True)["Close"]
+    # yfinance sorts columns by ticker name; [tickers] restores our order,
+    # so that weights and returns match
+    data = yf.download(tickers, period=period, auto_adjust=True)["Close"][tickers]
     returns = data.pct_change().dropna()
 
     mean_returns = returns.mean().values * 252
@@ -135,13 +137,15 @@ The portfolio with the lowest possible volatility. Always on the efficient front
 
 ```python
 def minimum_variance_portfolio(mean_returns: np.ndarray, cov_matrix: np.ndarray,
-                                allow_short: bool = False) -> dict:
+                                allow_short: bool = False,
+                                risk_free_rate: float = 0.04) -> dict:
     """Find the minimum variance portfolio.
 
     Args:
         mean_returns: Annualized expected returns
         cov_matrix: Annualized covariance matrix
         allow_short: Allow short positions
+        risk_free_rate: Risk-free rate
 
     Returns:
         Portfolio weights, return, and volatility
@@ -167,7 +171,7 @@ def minimum_variance_portfolio(mean_returns: np.ndarray, cov_matrix: np.ndarray,
         "weights": weights,
         "return": ret,
         "volatility": vol,
-        "sharpe": ret / vol if vol > 0 else 0,
+        "sharpe": (ret - risk_free_rate) / vol if vol > 0 else 0,
     }
 
 minvar = minimum_variance_portfolio(mean_returns, cov_matrix)

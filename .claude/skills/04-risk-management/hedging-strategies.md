@@ -93,8 +93,15 @@ def simulate_delta_hedge(S0: float, K: float, T: float, r: float,
 
     prices = np.array(prices)
 
+    # We sold one contract (100 shares), so we start with the premium in cash
+    d1 = (np.log(S0 / K) + (r + sigma**2 / 2) * T) / (sigma * np.sqrt(T))
+    d2 = d1 - sigma * np.sqrt(T)
+    premium = S0 * norm.cdf(d1) - K * np.exp(-r * T) * norm.cdf(d2)
+    if option_type == "put":
+        premium += K * np.exp(-r * T) - S0  # put-call parity
+
     # Track hedging P&L
-    cash = 0
+    cash = premium * 100
     shares_held = 0
     hedge_costs = []
 
@@ -109,6 +116,7 @@ def simulate_delta_hedge(S0: float, K: float, T: float, r: float,
         cash -= trade_cost  # Buy shares costs money
         shares_held += shares_to_trade
         hedge_costs.append(abs(trade_cost))
+        cash *= np.exp(r * dt)  # interest until the next step
 
     # Final settlement
     final_price = prices[-1]
@@ -126,7 +134,7 @@ def simulate_delta_hedge(S0: float, K: float, T: float, r: float,
         "option_payoff": option_payoff,
         "portfolio_value": portfolio_value,
         "hedge_pnl": hedge_pnl,
-        "total_trading_cost": sum(hedge_costs),
+        "total_value_traded": sum(hedge_costs),
         "n_rebalances": n_steps,
         "prices": prices,
     }
@@ -358,6 +366,8 @@ print(f"  Protection starts at: {insurance['protection_starts_at']}")
 Cross-hedging uses a correlated but different instrument to hedge. Basis risk is the risk that the hedge instrument and the exposure do not move perfectly together.
 
 ```python
+import numpy as np
+import pandas as pd
 import yfinance as yf
 import statsmodels.api as sm
 
@@ -376,8 +386,6 @@ def optimal_hedge_ratio(asset_returns: pd.Series,
     Returns:
         Optimal hedge ratio and basis risk metrics
     """
-    import pandas as pd
-
     # Align series
     common = asset_returns.index.intersection(hedge_returns.index)
     y = asset_returns.loc[common]
@@ -421,9 +429,9 @@ print(f"Hedged vol: {hedge['hedged_volatility']:.2%}")
 def compare_hedging_strategies(stock_price: float, n_shares: int = 100) -> None:
     """Compare different hedging strategies at a glance."""
     strategies = {
-        "No Hedge": {"max_loss": "Unlimited", "max_gain": "Unlimited", "cost": "$0"},
+        "No Hedge": {"max_loss": "Full stock price", "max_gain": "Unlimited", "cost": "$0"},
         "Protective Put": {"max_loss": "Limited (to put strike)", "max_gain": "Unlimited", "cost": "Put premium"},
-        "Covered Call": {"max_loss": "Unlimited (reduced by premium)", "max_gain": "Capped at strike", "cost": "Receive premium"},
+        "Covered Call": {"max_loss": "Stock price minus premium", "max_gain": "Capped at strike", "cost": "Receive premium"},
         "Collar": {"max_loss": "Limited (to put strike)", "max_gain": "Capped at call strike", "cost": "Low/zero net"},
         "Portfolio Insurance": {"max_loss": "Limited below strike", "max_gain": "Unlimited", "cost": "Put premium"},
     }

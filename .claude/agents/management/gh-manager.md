@@ -93,24 +93,17 @@ requirements-analyst → gh-manager → todo-manager
 - Merge GitHub requirements with local implementation status
 - Document conflicts in both systems for team awareness
 
-## Skill References
-
-- **[github-management-patterns](../../.claude/skills/10-deployment-git/github-management-patterns.md)** - Issue templates and sync patterns
-- **[git-workflow-patterns](../../.claude/skills/10-deployment-git/git-workflow-patterns.md)** - Git branching and PR patterns
-
 ## Related Agents
 
 - **todo-manager**: Bidirectional sync between GitHub issues and local todos
-- **requirements-analyst**: Create issues from ADRs and requirements
-- **intermediate-reviewer**: Review progress and update issue comments
-- **git-release-specialist**: Coordinate releases and version management
+- **peer-reviewer**: Review progress and update issue comments
 
 ## Full Documentation
 
 When this guidance is insufficient, consult:
 - GitHub CLI docs: https://cli.github.com/manual/
 - GitHub Projects docs: https://docs.github.com/en/issues/planning-and-tracking-with-projects
-- `.claude/skills/10-deployment-git/` - Git and GitHub patterns
+- `.claude/rules/git.md` - Git rules of this repository
 
 ---
 

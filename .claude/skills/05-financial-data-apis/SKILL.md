@@ -1,6 +1,6 @@
 ---
 name: financial-data-apis
-description: "Financial data APIs reference covering yfinance, Polygon.io, Alpha Vantage, FRED, Quandl, IEX Cloud, and caching strategies. Use when asking about 'yfinance', 'Polygon', 'Alpha Vantage', 'FRED', 'Quandl', 'IEX Cloud', 'market data API', 'financial data', 'data provider', 'API comparison', 'rate limiting', 'data caching', 'historical data', 'real-time data', 'economic data', 'options data', 'fundamentals data', or 'financial data API'."
+description: "Financial data APIs reference covering yfinance, Polygon.io, Alpha Vantage, FRED, Quandl, and caching strategies. Use when asking about 'yfinance', 'Polygon', 'Alpha Vantage', 'FRED', 'Quandl', 'market data API', 'financial data', 'data provider', 'API comparison', 'rate limiting', 'data caching', 'historical data', 'real-time data', 'economic data', 'options data', 'fundamentals data', or 'financial data API'."
 ---
 
 # Financial Data APIs
@@ -20,7 +20,7 @@ This skill covers the major financial data sources and best practices:
 
 ### Provider Comparison
 
-- **[api-comparison](api-comparison.md)** - Compare yfinance, Polygon.io, Alpha Vantage, FRED, Quandl/Nasdaq Data Link, IEX Cloud. Pricing, rate limits, data quality, coverage, licensing.
+- **[api-comparison](api-comparison.md)** - Compare yfinance, Polygon.io, Alpha Vantage, FRED, Quandl/Nasdaq Data Link. Pricing, rate limits, data quality, coverage, licensing.
 
 ### yfinance
 

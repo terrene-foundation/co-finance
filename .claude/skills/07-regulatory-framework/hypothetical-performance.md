@@ -284,5 +284,3 @@ def generate_backtest_report(results, config):
 
 - See **[sec-educational-rules](sec-educational-rules.md)** for the broader regulatory framework
 - See **[disclaimer-templates](disclaimer-templates.md)** for ready-to-use disclaimer text
-- See **[06-python-finance/backtrader-guide](../06-python-finance/backtrader-guide.md)** for building backtests with proper output
-- See **[06-python-finance/visualization](../06-python-finance/visualization.md)** for adding disclaimers to charts

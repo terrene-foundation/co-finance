@@ -82,6 +82,7 @@ def historical_stress_test(tickers: list, weights: np.ndarray,
 
     # Download data covering all scenarios
     data = yf.download(tickers, start="2000-01-01", auto_adjust=True)["Close"]
+    data = data[tickers]  # yfinance sorts by name; the weights need our order
 
     results = []
     for key, scenario in scenarios.items():
@@ -95,6 +96,9 @@ def historical_stress_test(tickers: list, weights: np.ndarray,
 
             # Calculate return for each asset over the stress period
             asset_returns = (period_data.iloc[-1] / period_data.iloc[0]) - 1
+            if asset_returns.isna().any():
+                print(f"Skipped {scenario['name']}: a fund has no prices for this period")
+                continue
 
             # Portfolio return
             port_return = np.dot(weights, asset_returns.values)
@@ -304,7 +308,7 @@ heatmap_data = two_factor_sensitivity(weights, tickers, "SPY", "TLT")
 
 fig, ax = plt.subplots(figsize=(10, 8))
 import seaborn as sns
-sns.heatmap(heatmap_data, annot=True, fmt=",.0f", cmap="RdYlGn_r",
+sns.heatmap(heatmap_data, annot=True, fmt=",.0f", cmap="RdYlGn",
             center=0, ax=ax)
 ax.set_title("Portfolio P&L: SPY vs TLT Shocks")
 plt.tight_layout()
@@ -364,7 +368,7 @@ def reverse_stress_test(weights: np.ndarray, cov_matrix: np.ndarray,
     }
 
 # What scenario most likely produces a 20% portfolio loss?
-returns_df = yf.download(tickers, period="5y", auto_adjust=True)["Close"].pct_change().dropna()
+returns_df = yf.download(tickers, period="5y", auto_adjust=True)["Close"][tickers].pct_change().dropna()
 cov = returns_df.cov().values * 252
 
 rst = reverse_stress_test(weights, cov, target_loss_pct=-0.20)

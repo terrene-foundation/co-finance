@@ -361,4 +361,3 @@ Adjust the percentages based on your risk tolerance and time horizon.
 - See **[insurance-debt](insurance-debt.md)** for addressing debt before investing
 - See **[03-portfolio-theory](../03-portfolio-theory/SKILL.md)** for the theory behind diversification and asset allocation
 - See **[10-behavioral-finance](../10-behavioral-finance/SKILL.md)** for understanding why investors make emotional mistakes
-- See **[06-python-finance/numpy-financial](../06-python-finance/numpy-financial.md)** for financial calculation tools

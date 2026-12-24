@@ -68,7 +68,7 @@ def calculate_cagr(beginning_value, ending_value, years):
 # Exercise: An investment grew from $10,000 to $18,500 over 7 years.
 # What was the CAGR?
 cagr = calculate_cagr(10_000, 18_500, 7)
-print(f"CAGR: {cagr:.2%}")  # ~9.23%
+print(f"CAGR: {cagr:.2%}")  # 9.19%
 ```
 
 **Assessment types**: Calculation exercises, worked problems, fill-in-the-spreadsheet, code-along exercises.

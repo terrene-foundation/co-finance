@@ -34,15 +34,16 @@ process.stdin.on("end", () => {
   try {
     const data = JSON.parse(input);
     const result = validateDisclaimer(data);
-    console.log(
-      JSON.stringify({
-        continue: true,
-        hookSpecificOutput: {
-          hookEventName: "PostToolUse",
-          validation: result.messages,
-        },
-      }),
-    );
+    const output = { continue: true };
+    // Claude reads additionalContext. Send only warnings, not "skipped" or "OK".
+    const warnings = result.messages.filter((m) => m.startsWith("WARNING"));
+    if (warnings.length > 0) {
+      output.hookSpecificOutput = {
+        hookEventName: "PostToolUse",
+        additionalContext: warnings.join("\n"),
+      };
+    }
+    console.log(JSON.stringify(output));
     process.exit(0);
   } catch (error) {
     console.error(`[HOOK ERROR] ${error.message}`);

@@ -50,7 +50,8 @@ info = ticker.info
 print(f"Company: {info.get('longName')}")
 print(f"Quote Type: {info.get('quoteType')}")
 print(f"Market Cap: ${info.get('marketCap', 0):,.0f}")
-print(f"Dividend Yield: {info.get('dividendYield', 0):.2%}")
+# yfinance versions use different units for 'dividendYield', so calculate it
+print(f"Dividend Yield: {(info.get('dividendRate') or 0) / info['previousClose']:.2%}")
 print(f"Trailing PE: {info.get('trailingPE', 'N/A')}")
 
 # Preferred shares often have a separate ticker (e.g., BAC-PL)
@@ -281,7 +282,8 @@ info = ticker.info
 # Dividend summary
 print(f"Company: {info.get('longName')}")
 print(f"Dividend Rate (annual): ${info.get('dividendRate', 0):.2f}")
-print(f"Dividend Yield: {info.get('dividendYield', 0):.2%}")
+# yfinance versions use different units for 'dividendYield', so calculate it
+print(f"Dividend Yield: {(info.get('dividendRate') or 0) / info['previousClose']:.2%}")
 print(f"Payout Ratio: {info.get('payoutRatio', 0):.2%}")
 print(f"Ex-Dividend Date: {info.get('exDividendDate')}")
 print(f"5-Year Avg Yield: {info.get('fiveYearAvgDividendYield', 0):.2f}%")

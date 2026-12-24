@@ -84,9 +84,9 @@ A bond with face value $1,000, coupon rate 5% (annual), 3 years to maturity, cur
 Set up the equation:
 $960 = $50/(1+y)^1 + $50/(1+y)^2 + $1,050/(1+y)^3
 
-By trial and error or a calculator: y = **6.45%**
+By trial and error or a calculator: y = **6.51%**
 
-Verify: $50/1.0645 + $50/(1.0645)^2 + $1,050/(1.0645)^3 = $46.97 + $44.13 + $868.90 = $960.00
+Verify: $50/1.0651 + $50/(1.0651)^2 + $1,050/(1.0651)^3 = $46.94 + $44.07 + $869.00 = $960.01 (the small difference from $960 is rounding)
 
 ### Other Yield Measures
 
@@ -155,7 +155,7 @@ Duration is a linear approximation. For large yield changes, the actual price-yi
 
 > **Delta P / P = -D_Mod x Delta y + (1/2) x Convexity x (Delta y)^2**
 
-The convexity term is always positive, which means:
+For a bond without a call option, the convexity term is always positive. This means:
 - When yields fall, convexity makes the price rise **more** than duration alone predicts
 - When yields rise, convexity makes the price fall **less** than duration alone predicts
 

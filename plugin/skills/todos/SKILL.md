@@ -14,13 +14,13 @@ Review and approve the plan before drafting starts. This is your most important 
 ## Workspace Resolution
 
 1. If `$ARGUMENTS` specifies a project name, use `workspaces/$ARGUMENTS/`
-2. Otherwise, use the most recently modified directory under `workspaces/` (excluding `instructions/`)
+2. Otherwise, use the most recently modified directory under `workspaces/` (excluding `_template/`)
 3. If no workspace exists, ask the student to create one first
 4. Read all files in `workspaces/<project>/briefs/` for student context (this is the student's input surface)
 
 ## Phase Check
 
-- Read files in `workspaces/<project>/02-plans/` and `workspaces/<project>/03-structure/` for context
+- Read files in `workspaces/<project>/02-outline/` for context
 - Check if `todos/active/` already has files (resuming)
 - All todos go into `workspaces/<project>/todos/active/`
 
@@ -28,7 +28,7 @@ Review and approve the plan before drafting starts. This is your most important 
 
 ### 1. Review research and outline
 
-Reference the analysis in `workspaces/<project>/01-analysis/` and structure in `workspaces/<project>/03-structure/`. Work through every file.
+Reference the analysis in `workspaces/<project>/01-research/` and structure in `workspaces/<project>/02-outline/`. Work through every file.
 
 - Review with specialists to ensure the research foundation is solid
 - Confirm the outline and argument structure are ready to support drafting
@@ -105,7 +105,7 @@ Deploy these agents as a team for project planning:
 
 For projects involving quantitative work, additionally deploy:
 
-- **quantitative-analyst** — Ensure data analysis and calculation tasks are properly scoped
-- **financial-engineer** — Ensure valuation or modeling tasks are realistic
+- **coursework-analyst** — Ensure data analysis and calculation tasks are properly scoped
+- **valuation-specialist** — Ensure valuation or modeling tasks are realistic
 
 Red team the plan with agents until they confirm no gaps remain.

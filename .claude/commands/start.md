@@ -7,13 +7,13 @@ Present this orientation to the student in a warm, clear, and encouraging way. A
 
 ## What is COL for Finance (COL-F)?
 
-COL-F is an AI-powered academic companion for finance students. It helps you research, write, study, prepare presentations, and get ready for exams — while you stay in charge of the academic thinking. COL-F is a domain application of Cognitive Orchestration (CO), an open methodology published by the Terrene Foundation.
+COL-F is an AI-powered academic companion for finance students. It helps you research, write, study, prepare presentations, and get ready for exams — but you do the academic thinking. COL-F is a domain application of Cognitive Orchestration (CO), an open methodology published by the Terrene Foundation.
 
 **Your job:**
 
 1. **Choose your topic or thesis** — decide what you want to argue, analyze, or explore
-2. **Evaluate arguments** — the AI surfaces evidence and counterarguments, but you decide what's convincing
-3. **Form your own analysis** — your judgment and critical thinking are what earn the grade
+2. **Evaluate arguments** — the AI shows evidence and counterarguments; you decide which are convincing
+3. **Form your own analysis** — your professor grades your judgment and your critical thinking
 4. **Approve the direction** before major work begins
 
 **The AI helps with:**
@@ -46,9 +46,9 @@ If `$ARGUMENTS` specifies a project name, focus on `workspaces/$ARGUMENTS/` for 
 
 Walk the student through these steps:
 
-1. **Create a workspace**: Ask the AI to set up a workspace for your project (e.g., "create a workspace called macro-policy-paper"), or manually create a folder `workspaces/my-project/briefs/`
-2. **Describe your assignment**: Create a file in the briefs folder describing the assignment, research question, or topic you want to work on — in your own words. Include what course it is for, what the deliverable is (essay, presentation, problem set, thesis), any requirements from your professor, and the deadline. You can also just tell the AI what you need and ask it to write the brief for you.
-3. **Run `/analyze`**: This kicks off the research phase
+1. **Create a workspace**: Ask the AI to set up a workspace for your project (e.g., "create a workspace called macro-policy-paper"), or copy the folder `workspaces/_template` and give the copy a name
+2. **Describe your assignment**: Open `briefs/01-assignment-brief.md` in your workspace. Describe the assignment, research question or topic in your own words. Include the course, the type of work (essay, presentation, problem set, thesis), the requirements from your professor, and the deadline. You can also just tell the AI what you need and ask it to write the brief for you.
+3. **Run `/analyze`**: This starts the research phase
 
 If the student already has a workspace, show them their current status with `/ws` instead.
 
@@ -68,8 +68,8 @@ If the student already has a workspace, show them their current status with `/ws
 Present these naturally, not as a lecture:
 
 - **Your analysis and judgment matter most.** The AI is a research assistant, not a replacement for your thinking. Professors grade your reasoning, not the AI's.
-- **You set the direction.** Choose your thesis, pick your framework, decide which evidence is strongest. The AI helps you execute — you make the calls.
-- **"I don't understand" is always valid.** Ask the AI to explain anything differently — no judgment, ever.
+- **You set the direction.** Choose your thesis, pick your framework, decide which evidence is strongest. The AI helps with the work; you make the decisions.
+- **"I don't understand" is always valid.** You can always ask the AI to explain something in a different way.
 - **Approval gates protect you.** Before major work begins, you review and approve. Never approve a direction you are not comfortable with. Ask questions first.
-- **The AI remembers across sessions.** Run `/wrapup` before leaving, and your next session starts right where you left off.
+- **The AI remembers across sessions.** Run `/wrapup` before leaving, and the next session continues from the same point.
 - **Academic integrity is your responsibility.** Use this tool to support your learning and research process. The final work you submit must reflect your own understanding and analysis.

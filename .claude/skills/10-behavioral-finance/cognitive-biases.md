@@ -40,7 +40,7 @@ gains_losses = np.linspace(-100, 100, 1000)
 values = [prospect_theory_value(x) for x in gains_losses]
 
 # Key insight: the curve is steeper for losses than for gains
-# A $50 loss feels roughly as bad as a $100 gain feels good
+# With these numbers, a $50 loss feels about as bad as a $126 gain feels good
 print(f"Value of +$50 gain:  {prospect_theory_value(50):+.2f}")
 print(f"Value of -$50 loss:  {prospect_theory_value(-50):+.2f}")
 print(f"Ratio (loss/gain):   {abs(prospect_theory_value(-50)/prospect_theory_value(50)):.2f}x")
@@ -67,11 +67,11 @@ print(f"Ratio (loss/gain):   {abs(prospect_theory_value(-50)/prospect_theory_val
 
 **Examples in investing**:
 
-- A fund described as "outperforming 75% of peers" sounds better than "in the bottom quartile of the top half" — even though these could describe the same performance
+- A fund described as "outperforming 75% of peers" sounds better than "behind 25% of its peers" — even though these could describe the same performance
 - "This stock is down 30% from its high" (negative frame) vs "This stock is up 40% from its low" (positive frame) — same stock, different emotional response
 - "9 out of 10 years were profitable" (positive) vs "You lose money 10% of the time" (negative)
 
-**Market example**: During the 2020 COVID crash, media framing mattered enormously. "Market drops 34% in three weeks" caused panic. "Market returns to highs within 5 months" (which happened) was the rest of the story, but was unknowable in real time. The framing at the moment of decision drives behavior.
+**Market example**: During the 2020 COVID crash, media framing mattered enormously. "Market drops 34% in five weeks" caused panic. "Market returns to highs within 5 months" (which happened) was the rest of the story, but was unknowable in real time. The framing at the moment of decision drives behavior.
 
 **Debiasing**: Look at the same information from multiple angles. Convert qualitative claims to quantitative ones. Ask "What is the base rate?" rather than reacting to how information is presented.
 

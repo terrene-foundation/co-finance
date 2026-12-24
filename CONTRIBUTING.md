@@ -33,7 +33,8 @@ Hook scripts follow standard JavaScript conventions. Use consistent formatting w
 
 Test hook scripts by running them with sample JSON input on stdin. Verify that:
 - Hooks exit with code 0 on success
-- Hooks produce valid JSON on stdout
+- Hooks produce valid JSON on stdout (exception: `pre-compact.js` prints plain text)
+- Text for Claude is in `hookSpecificOutput.additionalContext`; Claude does not see stderr when a hook exits with 0
 - Timeout handling works correctly
 
 ### Architecture Decision Records

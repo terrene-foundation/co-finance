@@ -51,15 +51,15 @@ See `rules/academic-integrity.md` for disclosure requirements.
 ```
 Your Question or Assignment
          |
-  1. Agents       24 Specialists       Who should help with this?
+  1. Agents       26 Specialists       Who should help with this?
          |
   2. Skills       20 Topic Modules     What does the AI need to know?
          |
-  3. Rules        13 Guardrails        Academic integrity, accuracy, citations
+  3. Rules        15 Guardrails        Academic integrity, accuracy, citations
          |
-  4. Commands     21 Slash Commands    What workflow to follow?
+  4. Commands     23 Slash Commands    What workflow to follow?
          |
-  5. Hooks        5 Lifecycle Scripts  Anti-amnesia, citation checks
+  5. Hooks        7 Lifecycle Scripts  Anti-amnesia, citation checks
          |
   Better Research, Writing, and Analysis
 ```
@@ -74,6 +74,10 @@ Your Question or Assignment
 
 **Support** `peer-reviewer` `data-source-advisor` `regulatory-context` `finance-navigator` `todo-manager` `gh-manager`
 
+**Current events** `international-finance-analyst` `educational-deep-dive-creator`
+
+**Maintenance of this setup** `claude-code-architect` `gold-standards-validator`
+
 ### Skills -- Finance Knowledge Base
 
 | Module | Topic |
@@ -82,6 +86,11 @@ Your Question or Assignment
 | Market Analysis | Technical indicators, fundamental ratios, valuation |
 | Portfolio Theory | MPT, CAPM, efficient frontier, optimization |
 | Risk Management | VaR, stress testing, hedging, options Greeks |
+| Financial Data APIs | yfinance, Polygon, FRED, caching |
+| Regulatory Framework | SEC rules, disclaimers, data licensing |
+| Learning Design | Bloom's taxonomy, assessments |
+| Personal Finance | Budgeting, retirement accounts, debt |
+| Behavioral Finance | Biases, loss aversion, better decisions |
 | Corporate Finance | Capital structure, WACC, M&A, capital budgeting |
 | International Finance | Exchange rates, BOP, parity conditions, crises |
 | FNCE 101 Foundations | TVM, stock/bond valuation, financial statements |
@@ -92,12 +101,15 @@ Your Question or Assignment
 | Exam Preparation | Study strategies, problem types, formula sheets |
 | Case Study Framework | Harvard method, frameworks, DCF walkthrough |
 | Formula Reference | All key formulas by course |
+| Project | Current events analysis, teaching documents |
 
 ### Commands -- Academic Workflows
 
 | Command | What It Does |
 |---------|-------------|
 | `/start` | Student orientation -- how to use this system |
+| `/analyze` | Research a topic before you write (phase 1) |
+| `/todos` | Plan all tasks and deadlines (phase 2) |
 | `/study` | Study guide for any finance topic |
 | `/research` | Structured literature search and synthesis |
 | `/thesis` | Plan a thesis or research paper |
@@ -110,9 +122,14 @@ Your Question or Assignment
 | `/case` | Analyze a business case |
 | `/formula` | Quick formula reference |
 | `/review` | Peer review of your writing |
-| `/challenge` | Stress-test your arguments |
+| `/challenge` | Stress-test your arguments; saves the final version |
+| `/redteam` | Stress-test your work with a team of agents |
+| `/learn` | Save what you learned for later sessions (phase 5) |
+| `/deliver` | Prepare the final file for submission (phase 6) |
+| `/journal` | View, create or search journal entries |
 | `/ws` | Check project status |
 | `/wrapup` | Save progress before ending |
+| `/cc-audit` | For maintainers: check the setup files |
 
 ---
 
@@ -120,7 +137,7 @@ Your Question or Assignment
 
 ### Option A: Claude Code (CLI)
 
-For technical users. Full CO enforcement via hooks.
+For technical users. You need [Claude Code](https://code.claude.com/docs) and [Node.js](https://nodejs.org). The hooks are Node.js scripts. Without Node.js, the reminders and checks do not work.
 
 ```bash
 git clone https://github.com/terrene-foundation/co-finance.git
@@ -184,8 +201,8 @@ The Cowork plugin provides the same methodology and agents as the CLI version, w
 
 | Feature | CLI (Claude Code) | Cowork Plugin |
 |---------|-------------------|---------------|
-| **Guardrail enforcement** | Hooks automatically enforce citation verification, disclaimer requirements, and academic integrity checks | Rules are advisory. COL-F follows them but cannot programmatically enforce them. Run `/co-finance:review` and `/co-finance:cite` manually before submitting work. |
-| **Session memory** | `.session-notes` is read automatically on the next session start | Run `/co-finance:wrapup` before ending a session. The next session does not auto-read notes; tell COL-F to "read .session-notes" or run `/co-finance:start` which checks for them. |
+| **Guardrail enforcement** | Hooks remind Claude of the rules in every turn. They warn Claude when a text has no citations or no disclaimer. They do not check whether a source is real | Rules are advisory. COL-F follows them but cannot programmatically enforce them. Run `/co-finance:review` and `/co-finance:cite` manually before submitting work. |
+| **Session memory** | At the next session start, a hook tells Claude to read `.session-notes` | Run `/co-finance:wrapup` before ending a session. The next session does not auto-read notes; tell COL-F to "read .session-notes" or run `/co-finance:start` which checks for them. |
 | **Skill names** | `/study`, `/explain`, `/case`, etc. | `/co-finance:study`, `/co-finance:explain`, `/co-finance:case`, etc. (plugin prefix required) |
 | **Agent permissions** | Agents can enforce permission modes and use hooks | Plugin agents cannot use hooks or override permission settings (Cowork security restriction). |
 | **File system access** | Full access | Access limited to the folder you opened in Cowork. |
@@ -199,15 +216,15 @@ These limitations do not affect the core methodology. Study guides, practice pro
 
 ```
 .claude/
-  agents/          24 specialist agents
+  agents/          26 agents (2 for maintenance)
     academic/      7 academic specialists
     tutors/        4 course-specific tutors
-    finance/       5 adapted finance experts
+    finance/       5 finance experts
     management/    2 operations agents
     project/       2 project-specific agents
   skills/          20 domain knowledge directories
-  rules/           13 behavioral constraint files
-  commands/        21 slash command definitions
+  rules/           15 behavioral constraint files
+  commands/        23 slash command definitions
 
 scripts/
   hooks/           Lifecycle hooks (session management, citation checks)

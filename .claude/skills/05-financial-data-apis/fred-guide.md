@@ -173,7 +173,7 @@ def get_yield_curve(date: str = None) -> pd.Series:
 
     yields = {}
     for maturity, series_id in series_ids.items():
-        data = fred.get_series(series_id)
+        data = fred.get_series(series_id).dropna()
         if date:
             # Find the closest available date
             data = data[data.index <= date]
@@ -189,8 +189,8 @@ print(curve.to_string())
 
 # Check for inversion (2Y > 10Y)
 if "2Y" in curve.index and "10Y" in curve.index:
-    spread = curve["10Y"] - curve["2Y"]
-    print(f"\n2Y-10Y Spread: {spread:.2f}bps")
+    spread = (curve["10Y"] - curve["2Y"]) * 100  # 1 percentage point = 100 bps
+    print(f"\n2Y-10Y Spread: {spread:.0f} bps")
     print(f"Curve: {'INVERTED' if spread < 0 else 'Normal'}")
 ```
 
