@@ -4,10 +4,10 @@
  *
  * Replaces the instinct-processor + instinct-evolver pipeline.
  * Reads observations.jsonl and produces learning-digest.json — a structured
- * summary consumed by /codify where the LLM does semantic analysis.
+ * summary consumed by /learn where the LLM does semantic analysis.
  *
  * This script does PURE AGGREGATION — no confidence scores, no pattern
- * matching, no frequency counting. The LLM in /codify does the thinking.
+ * matching, no frequency counting. The LLM in /learn does the thinking.
  *
  * Usage:
  *   node digest-builder.js                    Build digest from observations
@@ -45,7 +45,7 @@ function loadObservations(learningDir) {
 
 /**
  * Build the learning digest from observations.
- * Pure aggregation — groups observations by type for /codify consumption.
+ * Pure aggregation — groups observations by type for /learn consumption.
  *
  * @param {string} cwd - Project working directory
  * @param {string} [learningDir] - Override learning directory
@@ -167,7 +167,7 @@ function buildDigest(cwd, learningDir) {
  * @returns {Object} Stats breakdown
  */
 function getStats(learningDir) {
-  const dir = learningDir || resolveLearningDir();
+  const dir = learningDir || resolveLearningDir(process.cwd());
   const observations = loadObservations(dir);
 
   const typeBreakdown = {};
@@ -212,7 +212,7 @@ if (require.main === module) {
     console.log(`
 Digest Builder for Learning System
 
-Reads observations.jsonl and produces learning-digest.json for /codify.
+Reads observations.jsonl and produces learning-digest.json for /learn.
 
 Usage:
   node digest-builder.js          Build digest from observations

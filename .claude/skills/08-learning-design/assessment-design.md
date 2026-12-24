@@ -112,7 +112,7 @@ Bloom's Level: Analyze, Evaluate
 SCENARIO:
 In March 2020, a global pandemic caused markets to fall roughly 34%
 in 23 trading days. An investor with a $200,000 portfolio (80% stocks,
-20% bonds) saw their portfolio drop to approximately $152,000.
+20% bonds) saw their portfolio drop to approximately $148,000.
 
 QUESTIONS:
 1. [Analyze] Calculate the exact portfolio impact assuming stocks fell
@@ -324,4 +324,3 @@ your chosen ETF?
 - See **[blooms-taxonomy](blooms-taxonomy.md)** for aligning assessments to learning objectives
 - See **[curriculum-patterns](curriculum-patterns.md)** for the mastery learning approach to assessment gating
 - See **[gamification](gamification.md)** for turning assessments into engaging challenges
-- See **[06-python-finance](../06-python-finance/SKILL.md)** for Python code examples to embed in exercises

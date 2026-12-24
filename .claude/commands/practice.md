@@ -111,11 +111,11 @@ Offer: "Would you like more practice on [weak area]? Or shall we move to a diffe
 
 - **exam-coach** — Problem generation, difficulty calibration, weak area identification
 - Appropriate **course tutor** — Domain expertise for problem accuracy
-- **quantitative-analyst** — Verify all solutions and numerical accuracy
-- **financial-literacy-expert** — For the "Key Insight" and conceptual explanations
+- **coursework-analyst** — Verify all solutions and numerical accuracy
+- **concept-explainer** — For the "Key Insight" and conceptual explanations
 
 ## Skill References
 
 - `17-exam-preparation/` — Exam preparation strategies
-- `19-formula-reference/` — Formula quick reference (if populated)
+- `19-formula-reference/` — Formula quick reference
 - Relevant domain module from `.claude/skills/` based on topic

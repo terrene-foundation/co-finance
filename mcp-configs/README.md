@@ -19,13 +19,7 @@ MCP servers consume context tokens. Keep the number of active MCPs low.
 
 ## Usage
 
-### Copy to home directory
-
-```bash
-cp mcp-configs/fnce-dev.json ~/.claude.json
-```
-
-### Reference in Claude session
+Start Claude Code with one of the files. This changes nothing in your own settings:
 
 ```bash
 claude --mcp-config mcp-configs/fnce-dev.json

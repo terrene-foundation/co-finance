@@ -141,7 +141,7 @@ Every deep-dive MUST include:
 
 ## Output Locations
 
-- Deep-dive documents: `workspaces/<project>/01-analysis/03-deep-dive/`
+- Deep-dive documents: `workspaces/<project>/01-research/03-deep-dive/`
 - Number sequentially: `01-theoretical-framework.md`, `02-oil-shock-transmission.md`, etc.
 - Discussion guide: `07-discussion-guide.md`
 - Interconnection map: Final document (capstone)
@@ -149,9 +149,8 @@ Every deep-dive MUST include:
 ## Related Agents
 
 - **international-finance-analyst**: Provides research inputs and event analysis
-- **learning-outcome-auditor**: Validates educational quality
-- **intermediate-reviewer**: Reviews content quality
-- **regulatory-compliance**: Verifies disclaimer compliance
+- **peer-reviewer**: Reviews content and educational quality
+- **regulatory-context**: Verifies disclaimer compliance
 
 ## Related Skills
 

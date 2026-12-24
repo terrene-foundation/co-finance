@@ -14,13 +14,13 @@ Review our research findings and confirm the direction. You will see an overview
 ## Workspace Resolution
 
 1. If `$ARGUMENTS` specifies a project name, use `workspaces/$ARGUMENTS/`
-2. Otherwise, use the most recently modified directory under `workspaces/` (excluding `instructions/`)
+2. Otherwise, use the most recently modified directory under `workspaces/` (excluding `_template/`)
 3. If no workspace exists, ask the student to create one first
 4. Read all files in `workspaces/<project>/briefs/` for student context (this is the student's input surface — assignment description, research question, professor's requirements)
 
 ## Phase Check
 
-- Output goes into `workspaces/<project>/01-analysis/`, `workspaces/<project>/02-plans/`, and `workspaces/<project>/03-structure/`
+- Output goes into `workspaces/<project>/01-research/`, `workspaces/<project>/sources/`, and `workspaces/<project>/02-outline/`
 
 ## Workflow
 
@@ -36,7 +36,7 @@ Before diving into research, clarify:
 
 ### 2. Deep research: find relevant sources, theories, and data
 
-Document findings in detail in `workspaces/<project>/01-analysis/01-research`.
+Document findings in detail in `workspaces/<project>/01-research/`.
 
 - Use as many subdirectories and files as required
 - Name them sequentially as 01-, 02-, etc, for easy referencing
@@ -67,7 +67,7 @@ Build a proposed structure for the student's work:
 - How counterarguments will be addressed
 - Proposed conclusion and implications
 
-Document the outline in `workspaces/<project>/02-plans/` and the detailed section structure in `workspaces/<project>/03-structure/`.
+Document the outline and the detailed section structure in `workspaces/<project>/02-outline/`.
 
 ### 5. Red team: check for gaps in research
 
@@ -104,8 +104,7 @@ Deploy these agents as a team for analysis:
 
 For finance-specific analysis, additionally deploy as needed:
 
-- **quantitative-analyst** — For topics involving portfolio theory, risk metrics, or optimization
-- **financial-engineer** — For topics involving valuation, derivatives, or financial modeling
-- **curriculum-designer** — For understanding the pedagogical context and learning objectives
+- **coursework-analyst** — For topics involving portfolio theory, risk metrics, or optimization
+- **valuation-specialist** — For topics involving valuation, derivatives, or financial modeling
 
 Red team the analysis with agents until they confirm no gaps remain in research, structure, and source coverage.

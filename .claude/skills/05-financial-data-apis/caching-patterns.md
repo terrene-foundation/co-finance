@@ -282,9 +282,11 @@ class CachedDataFetcher:
         # Fetch from API
         logger.info(f"Fetching {ticker} from API...")
         if start_date:
-            df = yf.download(ticker, start=start_date, auto_adjust=True, progress=False)
+            df = yf.download(ticker, start=start_date, auto_adjust=True,
+                             progress=False, multi_level_index=False)
         else:
-            df = yf.download(ticker, period=period, auto_adjust=True, progress=False)
+            df = yf.download(ticker, period=period, auto_adjust=True,
+                             progress=False, multi_level_index=False)
 
         if not df.empty:
             self.cache.store(ticker, df)
@@ -344,7 +346,7 @@ def is_market_open(exchange: str = "NYSE") -> bool:
         "NYSE":   {"tz": "US/Eastern", "open": time(9, 30), "close": time(16, 0)},
         "NASDAQ": {"tz": "US/Eastern", "open": time(9, 30), "close": time(16, 0)},
         "LSE":    {"tz": "Europe/London", "open": time(8, 0), "close": time(16, 30)},
-        "TSE":    {"tz": "Asia/Tokyo", "open": time(9, 0), "close": time(15, 0)},
+        "TSE":    {"tz": "Asia/Tokyo", "open": time(9, 0), "close": time(15, 30)},
     }
 
     if exchange not in exchange_hours:
@@ -423,12 +425,14 @@ class TieredCache:
 
     def _fetch_from_api(self, ticker: str, **kwargs) -> pd.DataFrame:
         """Fetch from the data API."""
+        start = kwargs.get("start_date")
         return yf.download(
             ticker,
-            period=kwargs.get("period", "1y"),
-            start=kwargs.get("start_date"),
+            period=None if start else kwargs.get("period", "1y"),
+            start=start,
             auto_adjust=True,
             progress=False,
+            multi_level_index=False,
         )
 
     def invalidate(self, ticker: str = None):

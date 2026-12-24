@@ -73,7 +73,7 @@ The current international monetary system is a hybrid -- often called a "non-sys
 | Free floating | USD, EUR, GBP, JPY, AUD, CAD | ~30% |
 | Managed floating | India, Brazil, Russia | ~25% |
 | Conventional peg | Saudi Arabia (to USD), Denmark (to EUR) | ~20% |
-| Currency board | Hong Kong, Bulgaria | ~5% |
+| Currency board | Hong Kong (to USD), Bosnia and Herzegovina (to EUR) | ~5% |
 | No separate legal tender | Ecuador (USD), Montenegro (EUR) | ~10% |
 | Other (crawling peg, stabilized arrangement) | Various | ~10% |
 

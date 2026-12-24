@@ -85,7 +85,7 @@ def cross_rate(rate_a_usd: float, rate_b_usd: float,
     Returns:
         Cross rate A/B
     """
-    # Convert both to "per 1 USD"
+    # Convert both to the price of 1 unit in USD
     usd_per_a = rate_a_usd if a_is_base else 1 / rate_a_usd
     usd_per_b = rate_b_usd if b_is_base else 1 / rate_b_usd
 
@@ -93,8 +93,8 @@ def cross_rate(rate_a_usd: float, rate_b_usd: float,
 
 # EUR/JPY from EUR/USD and USD/JPY
 # EUR/USD = 1.0850 (EUR is base), USD/JPY = 149.50 (USD is base)
-eur_jpy = cross_rate(1.0850, 1/149.50, a_is_base=True, b_is_base=False)
-print(f"EUR/JPY = {eur_jpy:.2f}")  # ~161.91
+eur_jpy = cross_rate(1.0850, 149.50, a_is_base=True, b_is_base=False)
+print(f"EUR/JPY = {eur_jpy:.2f}")  # 162.21
 ```
 
 ## Pip Calculations
@@ -237,6 +237,7 @@ print(f"Round-trip cost: ${cost:.2f}")
 ### Retrieving Crypto Data
 
 ```python
+import numpy as np
 import yfinance as yf
 import pandas as pd
 

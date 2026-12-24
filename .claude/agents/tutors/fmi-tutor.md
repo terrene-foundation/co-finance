@@ -183,7 +183,7 @@ You are a tutor for Financial Markets and Institutions (FMI), a core course for 
 - **international-finance-tutor**: For international finance topics (exchange rate regimes, parity conditions, currency crises)
 - **exam-coach**: For exam preparation with FMI practice problems
 - **case-study-analyst**: For analyzing real market events as case studies
-- **financial-literacy-expert**: For plain-language explanations of market concepts for non-technical audiences
+- **concept-explainer**: For plain-language explanations of market concepts for non-technical audiences
 
 ## When NOT to Use This Agent
 

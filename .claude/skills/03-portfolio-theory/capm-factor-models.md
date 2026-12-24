@@ -128,7 +128,7 @@ def plot_sml(tickers: list, risk_free_rate: float = 0.04,
     for t in tickers:
         try:
             result = estimate_beta(t)
-            data = yf.download(t, period="5y", auto_adjust=True)["Close"]
+            data = yf.download(t, period="5y", auto_adjust=True)["Close"][t]
             ann_ret = data.pct_change().mean() * 252
             betas_list.append(result["beta"])
             returns_list.append(ann_ret)
@@ -182,7 +182,7 @@ print(f"Cost of Equity: {coe:.2%}")  # 11.2%
 
 Extends CAPM with two additional factors: size (SMB) and value (HML).
 
-**Formula**: Ri - Rf = alpha + beta_m _ (Rm - Rf) + beta_s _ SMB + beta_v \* HML + epsilon
+**Formula**: `Ri - Rf = alpha + beta_m * (Rm - Rf) + beta_s * SMB + beta_v * HML + epsilon`
 
 Where:
 
@@ -265,7 +265,7 @@ def download_ff_factors() -> pd.DataFrame:
 
 Adds profitability (RMW) and investment (CMA) factors.
 
-**Formula**: Ri - Rf = alpha + beta_m*(Rm-Rf) + beta_s*SMB + beta_v*HML + beta_r*RMW + beta_c\*CMA + epsilon
+**Formula**: `Ri - Rf = alpha + beta_m*(Rm-Rf) + beta_s*SMB + beta_v*HML + beta_r*RMW + beta_c*CMA + epsilon`
 
 Where:
 
@@ -286,7 +286,7 @@ def fama_french_5factor(ticker: str, ff_factors: pd.DataFrame,
         Factor loadings and statistics
     """
     stock_data = yf.download(ticker, start=start_date or "2000-01-01",
-                              auto_adjust=True)["Close"]
+                              auto_adjust=True)["Close"][ticker]
     stock_returns = stock_data.pct_change().dropna()
 
     # Align dates
@@ -314,7 +314,7 @@ def fama_french_5factor(ticker: str, ff_factors: pd.DataFrame,
 
 Extends FF3 with a momentum factor (WML -- Winners Minus Losers).
 
-**Formula**: Ri - Rf = alpha + beta_m*(Rm-Rf) + beta_s*SMB + beta_v*HML + beta_w*WML + epsilon
+**Formula**: `Ri - Rf = alpha + beta_m*(Rm-Rf) + beta_s*SMB + beta_v*HML + beta_w*WML + epsilon`
 
 ```python
 def carhart_4factor(ticker: str, period: str = "5y") -> dict:
@@ -395,6 +395,8 @@ print(f"  Carhart Alpha: {alpha_data['carhart_alpha']:.4f} (R2={alpha_data['carh
 ## Factor Exposure Summary
 
 ```python
+import seaborn as sns
+
 def factor_exposure_heatmap(tickers: list, period: str = "5y"):
     """Visualize factor exposures across multiple stocks."""
     results = []
@@ -427,7 +429,7 @@ def factor_exposure_heatmap(tickers: list, period: str = "5y"):
 
 2. **Confusing alpha with skill**: Positive alpha can result from factor exposures not captured by the model, survivorship bias, or simple luck. True alpha is persistent, risk-adjusted outperformance after controlling for all known factors.
 
-3. **Using ETF proxies for factor research**: ETF-based factor proxies (IWM for size, IWD/IWF for value) are convenient but imprecise. For academic research, use the actual Fama-French factor data.
+3. **Using ETF proxies for factor research**: ETF-based factor proxies (IWM for size, IWD/IWF for value) are convenient but imprecise. The samples here also use raw returns, not returns above the risk-free rate. This hardly changes the betas, but it moves alpha by about Rf x (1 - beta). For academic research, use the actual Fama-French factor data.
 
 4. **Ignoring statistical significance**: A beta of 1.5 with a p-value of 0.30 tells you very little. Always check confidence intervals and significance before interpreting factor loadings.
 

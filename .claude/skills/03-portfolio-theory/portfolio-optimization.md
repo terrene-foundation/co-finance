@@ -193,8 +193,9 @@ def optimize_with_cvxpy(mean_returns: np.ndarray, cov_matrix: np.ndarray,
         constraints.append(ret >= target_return)
         objective = cp.Minimize(risk)
     else:
-        # Maximize Sharpe (approximate: maximize return - lambda * risk)
-        # For true max Sharpe, we use a trick with risk budgeting
+        # Mean-variance utility: return - gamma * variance.
+        # This is not the maximum Sharpe portfolio. For that, use
+        # max_sharpe_portfolio (scipy) above.
         gamma = 1.0  # Risk aversion parameter
         objective = cp.Maximize(ret - gamma * risk)
 
@@ -295,7 +296,7 @@ def risk_parity_portfolio(cov_matrix: np.ndarray,
 
 # Example
 tickers = ["SPY", "TLT", "GLD", "VNQ", "EFA"]
-data = yf.download(tickers, period="5y", auto_adjust=True)["Close"]
+data = yf.download(tickers, period="5y", auto_adjust=True)["Close"][tickers]  # keep our order
 returns = data.pct_change().dropna()
 cov_matrix = returns.cov().values * 252
 
@@ -341,10 +342,10 @@ def create_views(n_assets: int, views: list) -> tuple:
         n_assets: Number of assets
         views: List of view dictionaries, each with:
             - 'assets': dict of {index: weight} for the view
-            - 'return': expected return of the view
+            - 'return': expected return of the view, above the risk-free rate
 
     Returns:
-        Tuple of (P matrix, Q vector, omega diagonal)
+        Tuple of (P matrix, Q vector)
 
     Example view: "Asset 0 will outperform asset 1 by 2%"
         {'assets': {0: 1, 1: -1}, 'return': 0.02}
@@ -381,7 +382,7 @@ def black_litterman(cov_matrix: np.ndarray, market_weights: np.ndarray,
         view_confidences: Diagonal of omega (view uncertainty)
 
     Returns:
-        Posterior returns and covariance
+        Posterior returns (above the risk-free rate) and covariance
     """
     n = len(market_weights)
 
@@ -395,7 +396,7 @@ def black_litterman(cov_matrix: np.ndarray, market_weights: np.ndarray,
     if view_confidences is not None:
         omega = np.diag(view_confidences)
     else:
-        # Idzorek default: proportional to view portfolio variance
+        # Common default (He and Litterman): proportional to view portfolio variance
         omega = np.diag(np.diag(P @ tau_sigma @ P.T))
 
     # Black-Litterman formula
@@ -415,7 +416,7 @@ def black_litterman(cov_matrix: np.ndarray, market_weights: np.ndarray,
 
 # Example: 5 assets, 2 views
 tickers = ["SPY", "TLT", "GLD", "VNQ", "EFA"]
-data = yf.download(tickers, period="5y", auto_adjust=True)["Close"]
+data = yf.download(tickers, period="5y", auto_adjust=True)["Close"][tickers]  # keep our order
 returns = data.pct_change().dropna()
 cov = returns.cov().values * 252
 
@@ -426,7 +427,7 @@ market_weights = market_caps / market_caps.sum()
 # Views
 P, Q = create_views(5, [
     {"assets": {0: 1, 4: -1}, "return": 0.03},   # SPY outperforms EFA by 3%
-    {"assets": {2: 1}, "return": 0.08},             # GLD returns 8%
+    {"assets": {2: 1}, "return": 0.08 - 0.04},      # GLD returns 8% in total, 4% above risk-free
 ])
 
 bl_result = black_litterman(cov, market_weights, P, Q)
@@ -444,7 +445,8 @@ for i, t in enumerate(tickers):
 def bl_optimal_portfolio(bl_result: dict, cov_matrix: np.ndarray,
                           risk_free_rate: float = 0.04) -> dict:
     """Find optimal portfolio using Black-Litterman posterior returns."""
-    posterior_returns = bl_result["posterior_returns"]
+    # Add the risk-free rate back, because max_sharpe_portfolio subtracts it
+    posterior_returns = bl_result["posterior_returns"] + risk_free_rate
 
     return max_sharpe_portfolio(posterior_returns, cov_matrix, risk_free_rate)
 
@@ -483,8 +485,10 @@ def build_constraints(n_assets: int, sector_map: dict = None,
         List of constraint dictionaries for scipy.optimize
     """
     constraints = [
-        # Weights sum to 1
-        {"type": "eq", "fun": lambda w: np.sum(w) - 1},
+        # The optimizers above already add "weights sum to 1". Do not add it again.
+        # Limits per asset
+        {"type": "ineq", "fun": lambda w: max_weight - w},
+        {"type": "ineq", "fun": lambda w: w - min_weight},
     ]
 
     # Sector constraints

@@ -33,8 +33,14 @@ process.stdin.on("end", () => {
   try {
     const data = JSON.parse(input);
     savePreCompactState(data);
-    // PreCompact hooks don't support hookSpecificOutput in schema
-    console.log(JSON.stringify({ continue: true }));
+    // Claude Code uses plain stdout of a PreCompact hook as extra
+    // instructions for the summary
+    const ws = detectActiveWorkspace(data.cwd);
+    console.log(
+      "Keep in the summary: the assignment requirements, the citation style, " +
+        "all sources found, the student's own decisions, and the next step." +
+        (ws ? ` Active workspace: workspaces/${ws.name}/.` : ""),
+    );
     process.exit(0);
   } catch (error) {
     console.error(`[HOOK ERROR] ${error.message}`);
@@ -97,16 +103,6 @@ function savePreCompactState(data) {
     );
 
     // checkpoint-manager removed — learning digest replaces checkpoints
-
-    // ── Workspace: remind to save session notes before compaction ──────
-    try {
-      const ws = detectActiveWorkspace(cwd);
-      if (ws) {
-        console.error(
-          `[WORKSPACE] Context compacting. Before losing context, write session notes to workspaces/${ws.name}/.session-notes (or run /wrapup).`,
-        );
-      }
-    } catch {}
 
     // Clean up old checkpoints (keep last 10 per session)
     cleanupOldCheckpoints(checkpointDir, session_id, 10);

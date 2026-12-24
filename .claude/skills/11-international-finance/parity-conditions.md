@@ -4,7 +4,7 @@ The parity conditions are a set of theoretical relationships linking exchange ra
 
 ## Overview: How the Parities Connect
 
-All five parity conditions are interconnected. If any four hold, the fifth must hold as well.
+The five parity conditions are connected. If some of them hold, others must hold as well. For example, if covered and uncovered interest rate parity both hold, forward parity must also hold.
 
 - **PPP** links exchange rates to inflation differentials
 - **IRP** links forward rates to interest rate differentials
@@ -83,21 +83,21 @@ F = 1.2800 x (1.05/1.04) = 1.2800 x 1.00962 = **1.2923**
 
 The forward rate of 1.2923 means the GBP is at a forward premium (it costs more dollars to buy a pound forward than spot). This reflects the fact that US rates are higher than UK rates.
 
-**Why CIP must hold**: If CIP did not hold, risk-free arbitrage would be possible (covered interest arbitrage). Borrow in the low-rate currency, invest in the high-rate currency, and hedge the exchange rate risk with a forward contract.
+**Why CIP must hold**: If CIP did not hold, risk-free arbitrage would be possible (covered interest arbitrage). Borrow in one currency, invest in the other currency, and hedge the exchange rate risk with a forward contract.
 
 ### Covered Interest Arbitrage Example
 
 Suppose the actual forward rate quoted in the market is 1.2850 (below the CIP-implied 1.2923).
 
 **Arbitrage strategy**:
-1. Borrow $1,280,000 at 5% in the US (owe $1,344,000 in 1 year)
-2. Convert to GBP at spot: $1,280,000 / 1.2800 = GBP 1,000,000
-3. Invest in UK at 4%: receive GBP 1,040,000 in 1 year
-4. Sell GBP forward at 1.2850: GBP 1,040,000 x 1.2850 = $1,336,400
-5. Repay US loan: $1,344,000
-6. **Loss** = $1,336,400 - $1,344,000 = -$7,600
+1. Borrow GBP 1,000,000 at 4% in the UK (owe GBP 1,040,000 in 1 year)
+2. Convert to USD at spot: GBP 1,000,000 x 1.2800 = $1,280,000
+3. Invest in the US at 5%: receive $1,344,000 in 1 year
+4. Today, also sell the $1,344,000 forward at 1.2850: $1,344,000 / 1.2850 = GBP 1,045,914
+5. Repay the UK loan: GBP 1,040,000
+6. **Profit** = GBP 1,045,914 - GBP 1,040,000 = **GBP 5,914**, with no exchange rate risk
 
-Wait -- in this case, the arbitrage goes the other direction. You would borrow in GBP, invest in USD, and sell USD forward for GBP. The point is: market forces quickly close any gap.
+**How to find the direction**: The forward pound is too cheap (1.2850 is below 1.2923). So you buy pounds forward. To do this, you need dollars in one year: borrow pounds now and invest in dollars. If you go in the other direction, you lose $7,600 on a loan of $1,280,000. In real markets, traders close such gaps very quickly.
 
 ### Uncovered Interest Rate Parity (UIP)
 
@@ -123,14 +123,14 @@ This is identical in form to UIP. The IFE says interest rate differentials refle
 
 ### Worked Example: International Fisher Effect
 
-Japanese 1-year rate: 0.5%. US 1-year rate: 5.0%. Current USD/JPY rate: 150.
+Japanese 1-year rate: 0.5%. US 1-year rate: 5.0%. Current JPY/USD rate: 150 (150 yen per dollar).
 
 IFE predicts the yen will appreciate (dollar will depreciate) by approximately:
-%Delta S = 0.5% - 5.0% = -4.5% (in USD/JPY terms, the rate should fall)
+%Delta S = 0.5% - 5.0% = -4.5% (the number of yen per dollar should fall)
 
 Expected rate: 150 x (1.005/1.05) = 150 x 0.9571 = **143.6**
 
-The higher US rate reflects higher US inflation expectations; PPP predicts the dollar will depreciate to offset this inflation advantage.
+The higher US rate reflects higher US inflation expectations; PPP predicts that the dollar will depreciate to offset this inflation difference.
 
 ## 4. Forward Parity (Unbiased Forward Rate)
 
@@ -140,7 +140,7 @@ The forward rate is an unbiased predictor of the future spot rate.
 
 If forward parity holds, the forward rate does not systematically over- or under-predict the future spot rate.
 
-**Empirical evidence**: Like UIP, forward parity is frequently violated. The forward rate is a poor predictor of the future spot rate, though it is unbiased in the sense that forecast errors are approximately zero on average over long periods.
+**Empirical evidence**: Like UIP, forward parity is frequently violated. The forward rate is a poor predictor of the future spot rate. Its errors are also systematic: on average, currencies with high interest rates do not fall as much as the forward rate says. This is the forward premium puzzle again.
 
 ## 5. Real Exchange Rate and Real Interest Rate Parity
 

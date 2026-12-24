@@ -9,7 +9,7 @@ description: "Phase 05 — Extract knowledge from completed work into .claude/ a
 
 After Phase 04 (Review) has produced finalized output, extract reusable knowledge — patterns, insights, techniques, and preferences — into `.claude/` artifacts so future sessions benefit from what was learned. This is the bridge between "work done" and "knowledge retained."
 
-**Key principle**: Knowledge extraction output goes INTO `.claude/` artifacts (rules, skills, instincts), not into the workspace. Human approval is required before any artifact is created or modified.
+**Key principle**: Knowledge extraction output goes INTO `.claude/` artifacts (rules, skills), not into the workspace. Human approval is required before any artifact is created or modified.
 
 ## Arguments
 
@@ -101,4 +101,4 @@ For each approved proposal:
 
 ## Skill Reference
 
-This command uses: `scripts/learning/observation-logger.js`, `scripts/learning/digest-builder.js`
+For `/learn stats`, run `node scripts/learning/digest-builder.js --stats` (Claude Code only; the Cowork plugin has no scripts). The other subcommands need no script. If `.claude/learning/learning-digest.json` exists, read it too: it lists corrections and decisions from earlier sessions.

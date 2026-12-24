@@ -43,7 +43,7 @@ Where: E = market value of equity, D = market value of debt, V = E + D, T = tax 
 | Degree of Financial Leverage (DFL) | %Delta EPS / %Delta EBIT |
 | Degree of Total Leverage (DTL) | DOL x DFL |
 | Break-even (units) | Fixed Costs / (Price - Variable Cost) |
-| Break-even (EBIT for debt) | Interest Expense / (1 - T) |
+| Break-even EBIT (EPS = 0) | Interest Expense |
 
 ## Dividend Policy
 

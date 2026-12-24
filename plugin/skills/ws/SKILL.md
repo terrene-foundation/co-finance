@@ -5,16 +5,16 @@ description: "Show academic workspace status dashboard. Read-only."
 
 Display the current workspace status in plain language. Do not modify any files.
 
-1. List all directories under `workspaces/` (excluding `instructions/`).
+1. List all directories under `workspaces/` (excluding `_template/`).
 
 2. For the most recently modified workspace (or `$ARGUMENTS` if specified):
    - Show workspace name and path
    - Derive current phase and present using plain-language descriptions:
-     - Has `01-analysis/` files -> "Research completed — topic analyzed, sources collected"
+     - Has `01-research/` files -> "Research completed — topic analyzed, sources collected"
      - Has `todos/active/` files -> "Project plan ready — awaiting your approval"
-     - Has `todos/completed/` files -> "Drafting in progress" + progress summary
-     - Has `04-feedback/` files -> "Review completed — professor-style feedback ready"
-     - Has completed review phase -> "Output finalized — ready for learning extraction"
+     - Has `03-drafts/` or `todos/completed/` files -> "Drafting in progress" + progress summary
+     - Has `04-review/` files -> "Review completed — professor-style feedback ready"
+     - Has `05-output/` files -> "Output finalized — ready for learning extraction"
      - Has completed learn phase -> "Knowledge captured — ready for delivery"
      - Has completed all phases -> "Project delivered — submission complete"
    - Show progress: "X of Y tasks completed" (count files in `todos/active/` vs `todos/completed/`)

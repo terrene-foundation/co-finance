@@ -70,11 +70,11 @@ List 2-3 things students frequently get wrong about this concept, and explain th
 
 ## Agent Team
 
-- **financial-literacy-expert** (concept-explainer) — Plain-language explanations, analogies, misconception correction
+- **concept-explainer** — Plain-language explanations, analogies, misconception correction
 - Appropriate **course tutor** — Domain expertise for the specific concept
-- **quantitative-analyst** — Verify formula accuracy and numerical examples (for intermediate/advanced)
+- **coursework-analyst** — Verify formula accuracy and numerical examples (for intermediate/advanced)
 
 ## Skill References
 
 - Relevant module from `.claude/skills/` based on the concept's domain
-- `19-formula-reference/` for formula data (if populated)
+- `19-formula-reference/` for formula data

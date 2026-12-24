@@ -7,7 +7,7 @@ Write session notes to preserve context for the next session.
 
 1. Determine the active workspace:
    - If `$ARGUMENTS` specifies a project name, use `workspaces/$ARGUMENTS/`
-   - Otherwise, use the most recently modified directory under `workspaces/` (excluding `instructions/`)
+   - Otherwise, use the most recently modified directory under `workspaces/` (excluding `_template/`)
 
 ### Journal Check
 

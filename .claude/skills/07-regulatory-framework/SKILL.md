@@ -54,4 +54,3 @@ Use this skill when:
 - **[01-financial-instruments](../01-financial-instruments/SKILL.md)** - Financial instrument fundamentals
 - **[02-market-analysis](../02-market-analysis/SKILL.md)** - Market analysis methods
 - **[08-learning-design](../08-learning-design/SKILL.md)** - Curriculum and assessment design
-- **[18-security-patterns](../18-security-patterns/SKILL.md)** - Security and compliance patterns

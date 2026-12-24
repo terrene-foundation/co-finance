@@ -83,13 +83,9 @@ def compare_401k_options(
         roth_fv = (roth_fv + roth_annual) * (1 + growth_rate)
     roth_after_tax = roth_fv  # No tax on qualified withdrawal
 
-    # But with Traditional, you have tax savings now that could be invested
-    tax_savings = annual_contribution * current_tax_rate
-    taxable_fv = 0
-    for _ in range(years):
-        taxable_fv = (taxable_fv + tax_savings) * (1 + growth_rate * 0.85)
-        # 0.85 factor: taxable account has lower after-tax growth
-    taxable_after_tax = taxable_fv * (1 - 0.15)  # Capital gains tax
+    # Both cases use the same income before tax. The tax saving of the
+    # Traditional plan is already inside its larger contribution, so
+    # do not add it a second time.
 
     print(f"{'='*55}")
     print(f"Contribution: ${annual_contribution:,.0f}/yr for {years} years at {growth_rate:.0%}")
@@ -99,18 +95,16 @@ def compare_401k_options(
     print(f"Traditional 401(k):")
     print(f"  Gross value:     ${trad_fv:>12,.0f}")
     print(f"  After-tax value: ${trad_after_tax:>12,.0f}")
-    print(f"  + Invested tax savings: ${taxable_after_tax:>8,.0f}")
-    print(f"  Total after-tax: ${trad_after_tax + taxable_after_tax:>12,.0f}")
     print(f"Roth 401(k):")
     print(f"  Gross value:     ${roth_fv:>12,.0f}")
     print(f"  After-tax value: ${roth_after_tax:>12,.0f}")
     print(f"{'='*55}")
-    diff = roth_after_tax - (trad_after_tax + taxable_after_tax)
+    diff = roth_after_tax - trad_after_tax
     winner = "Roth" if diff > 0 else "Traditional"
     print(f"Advantage: {winner} by ${abs(diff):,.0f}")
 
     return {
-        "traditional_after_tax": trad_after_tax + taxable_after_tax,
+        "traditional_after_tax": trad_after_tax,
         "roth_after_tax": roth_after_tax,
     }
 
@@ -260,4 +254,3 @@ This is a commonly suggested priority for allocating savings across account type
 - See **[budgeting-basics](budgeting-basics.md)** for determining how much you can afford to contribute
 - See **[insurance-debt](insurance-debt.md)** for understanding HDHP requirements for HSA eligibility
 - See **[saving-vs-investing](saving-vs-investing.md)** for what to invest in within these accounts
-- See **[06-python-finance/numpy-financial](../06-python-finance/numpy-financial.md)** for compound growth calculations

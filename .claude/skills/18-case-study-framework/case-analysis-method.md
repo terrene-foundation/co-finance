@@ -98,7 +98,7 @@ A strong recommendation is:
 - NPV of acquisition = (Standalone + Synergies) - Purchase Price
 - Risk factors: integration failure, cultural mismatch, declining margins may not reverse
 
-**Phase 3 recommendation**: "Proceed with the acquisition, but negotiate the price down to $700M. At $800M, the deal requires nearly full realization of synergies to create value. At $700M, the NPV is positive even if only 70% of projected synergies materialize. I recommend a phased integration plan with clear milestones for synergy capture."
+**Phase 3 recommendation**: "Proceed with the acquisition, but negotiate the price down to $700M. Our DCF values Beta alone at $320M. At $800M, we need 86% of the planned synergies to break even. At $700M, we need only 68%. I recommend a phased integration plan with clear milestones for synergy capture."
 
 ## Time Management for Case Analysis
 
@@ -138,7 +138,7 @@ A strong recommendation is:
 
 2. **Retelling the case**: "Alpha Corp is a manufacturer that..." -- the professor and the audience already know this. Focus on analysis and insight, not summary.
 
-3. **Ignoring the numbers**: Even qualitative cases usually contain financial data. Crunch the numbers. A recommendation without quantitative support is an opinion.
+3. **Ignoring the numbers**: Even qualitative cases usually contain financial data. Do the calculations. A recommendation without quantitative support is an opinion.
 
 4. **Not making a decision**: "Alpha could either acquire or not acquire" is not a recommendation. Pick a side, justify it, and defend it.
 

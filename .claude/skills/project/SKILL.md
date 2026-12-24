@@ -46,5 +46,5 @@ For complex tasks, invoke:
 
 - **international-finance-analyst** — Event research and macro analysis
 - **educational-deep-dive-creator** — Pedagogically structured content creation
-- **learning-outcome-auditor** — Educational quality validation
-- **regulatory-compliance** — Disclaimer and compliance review
+- **peer-reviewer** — Educational quality validation
+- **regulatory-context** — Disclaimer and compliance review

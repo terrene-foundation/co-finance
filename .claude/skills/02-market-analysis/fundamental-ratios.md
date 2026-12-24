@@ -344,7 +344,11 @@ def compare_fundamentals(tickers: list) -> pd.DataFrame:
                 info.get("freeCashflow", 0) / info.get("marketCap", 1)
                 if info.get("marketCap") else None
             ),
-            "Div Yield": info.get("dividendYield"),
+            # yfinance versions use different units for "dividendYield"
+            "Div Yield": (
+                (info.get("dividendRate") or 0) / info["previousClose"]
+                if info.get("previousClose") else None
+            ),
             "Profit Margin": info.get("profitMargins"),
         })
 

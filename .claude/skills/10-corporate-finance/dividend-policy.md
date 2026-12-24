@@ -145,7 +145,7 @@ Sustainable growth rate = 15% x 70% = **10.5%**
 
 1. **Declaration date**: Board of directors declares the dividend (amount and payment date)
 2. **Ex-dividend date**: First trading day on which the stock trades without the dividend. Buyers on this date do NOT receive the upcoming dividend. Stock price typically drops by approximately the dividend amount.
-3. **Record date**: One business day after ex-dividend date. Only shareholders of record receive the dividend.
+3. **Record date**: The company checks its list of shareholders. Only shareholders on this list receive the dividend. In the US, this is normally the same day as the ex-dividend date, because trades settle after one business day (T+1, since May 2024). In markets with T+2 settlement, it is one business day later.
 4. **Payment date**: Dividend is actually paid to shareholders.
 
 ## Lintner's Dividend Smoothing Model
@@ -175,7 +175,7 @@ Where:
 
 4. **Confusing payout ratio with dividend yield**: Payout ratio is dividends/earnings (firm's perspective). Dividend yield is dividends/price (investor's perspective). A firm can have a high payout ratio but low yield if its P/E is high.
 
-5. **Assuming buybacks are always better than dividends**: Buybacks destroy value if the firm repurchases overvalued shares. They create value only when shares are fairly valued or undervalued.
+5. **Assuming buybacks are always better than dividends**: Buybacks destroy value if the firm repurchases overvalued shares. They create value for the remaining shareholders only when the shares are undervalued. At a fair price, they do not change the value per share.
 
 ## Practice Problems
 

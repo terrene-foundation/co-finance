@@ -122,14 +122,6 @@ For educational platforms displaying only delayed or historical data, these requ
 - Premium tiers: increased limits, some commercial use
 - Attribution required
 
-### IEX Cloud
-
-**Access method**: REST API
-
-**What it provides**: U.S. equity data, fundamentals, news, crypto
-
-**Licensing**: Message-based credit system. Check current terms for redistribution rights. Free tier has strict limits.
-
 ## What Requires Attribution
 
 Most data providers require attribution in some form. Here is a general guide:
@@ -141,7 +133,6 @@ Most data providers require attribution in some form. Here is a general guide:
 | FRED          | Yes (recommended)    | "Source: FRED, Federal Reserve Bank of St. Louis" |
 | SEC EDGAR     | Recommended          | "Source: SEC EDGAR"                               |
 | Alpha Vantage | Yes                  | Per provider terms                                |
-| IEX Cloud     | Yes                  | Per provider terms                                |
 
 ### Where to Place Attribution
 
@@ -195,7 +186,7 @@ Evaluate based on your use case:
 | ------------------------------------ | ---------------------------------------------------------- |
 | Historical examples only             | FRED + SEC EDGAR (free, public domain)                     |
 | Delayed stock prices                 | Polygon.io free tier or Alpha Vantage free tier            |
-| Real-time prices                     | Polygon.io paid tier or IEX Cloud                          |
+| Real-time prices                     | Polygon.io paid tier                                       |
 | Educational with no redistribution   | `yfinance` for development, licensed source for production |
 | Commercial product with data display | Enterprise data license required                           |
 
@@ -223,4 +214,3 @@ Evaluate based on your use case:
 - See **[sec-educational-rules](sec-educational-rules.md)** for the broader regulatory context
 - See **[disclaimer-templates](disclaimer-templates.md)** for data source attribution templates
 - See **[05-financial-data-apis](../05-financial-data-apis/SKILL.md)** for technical implementation of data retrieval
-- See **[06-python-finance/pandas-finance](../06-python-finance/pandas-finance.md)** for working with downloaded data in pandas

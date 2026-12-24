@@ -282,4 +282,3 @@ def generate_report(strategy_results):
 - See **[sec-educational-rules](sec-educational-rules.md)** for the regulatory framework behind these disclaimers
 - See **[hypothetical-performance](hypothetical-performance.md)** for detailed rules on presenting backtested results
 - See **[data-licensing](data-licensing.md)** for data source attribution requirements
-- See **[06-python-finance/visualization](../06-python-finance/visualization.md)** for adding disclaimers to charts programmatically

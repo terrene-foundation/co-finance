@@ -135,7 +135,7 @@ You are a presentation design specialist for undergraduate and graduate finance 
 - **thesis-advisor**: For thesis defense presentations specifically
 - **case-study-analyst**: For case competition or case analysis presentations
 - **citation-specialist**: For ensuring proper source attribution on slides
-- **financial-literacy-expert**: For presentations explaining concepts to non-expert audiences
+- **concept-explainer**: For presentations explaining concepts to non-expert audiences
 
 ## When NOT to Use This Agent
 

@@ -273,9 +273,7 @@ todo-manager marks complete → gh-manager closes issue
 ## Related Agents
 
 - **gh-manager**: Bidirectional sync with GitHub issues and projects
-- **requirements-analyst**: Create todos from requirements analysis
-- **intermediate-reviewer**: Request review at milestone checkpoints
-- **tdd-implementer**: Coordinate test-first task tracking
+- **peer-reviewer**: Request review at milestone checkpoints
 - **deep-analyst**: Analyze blocked items requiring investigation
 
 ## Full Documentation

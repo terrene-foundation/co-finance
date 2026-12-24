@@ -20,10 +20,10 @@ The portfolio expected return is the weighted average of individual asset expect
 Portfolio risk depends on individual asset variances and their correlations.
 
 **Two-asset case**:
-sigma_p^2 = w1^2 _ sigma1^2 + w2^2 _ sigma2^2 + 2 _ w1 _ w2 _ sigma1 _ sigma2 \* rho12
+`sigma_p^2 = w1^2 * sigma1^2 + w2^2 * sigma2^2 + 2 * w1 * w2 * sigma1 * sigma2 * rho12`
 
 **General case**:
-sigma_p^2 = w^T _ Sigma _ w
+`sigma_p^2 = w^T * Sigma * w`
 
 Where w is the weight vector and Sigma is the covariance matrix.
 
@@ -48,7 +48,9 @@ def get_returns(tickers: list, period: str = "5y",
     Returns:
         DataFrame of returns
     """
-    data = yf.download(tickers, period=period, auto_adjust=True)["Close"]
+    # yfinance sorts columns by ticker name; [tickers] restores our order,
+    # so that weights and returns match
+    data = yf.download(tickers, period=period, auto_adjust=True)["Close"][tickers]
 
     if frequency == "weekly":
         data = data.resample("W-FRI").last()
@@ -68,19 +70,21 @@ print(f"Date range: {returns.index[0].date()} to {returns.index[-1].date()}")
 ### Annualized Statistics
 
 ```python
-def annualized_stats(returns: pd.DataFrame, trading_days: int = 252) -> pd.DataFrame:
+def annualized_stats(returns: pd.DataFrame, trading_days: int = 252,
+                     risk_free_rate: float = 0.04) -> pd.DataFrame:
     """Calculate annualized return, volatility, and Sharpe ratio.
 
     Args:
         returns: DataFrame of daily returns
         trading_days: Number of trading days per year
+        risk_free_rate: Annual risk-free rate for the Sharpe ratio
 
     Returns:
         DataFrame with annualized statistics
     """
     ann_return = returns.mean() * trading_days
     ann_vol = returns.std() * np.sqrt(trading_days)
-    sharpe = ann_return / ann_vol
+    sharpe = (ann_return - risk_free_rate) / ann_vol
 
     stats = pd.DataFrame({
         "Ann. Return": ann_return,
@@ -250,7 +254,7 @@ eq_ret, eq_vol = portfolio_performance(equal_weights, mean_returns, cov)
 print(f"Equal-weight portfolio:")
 print(f"  Return: {eq_ret:.2%}")
 print(f"  Volatility: {eq_vol:.2%}")
-print(f"  Sharpe: {eq_ret / eq_vol:.2f}")
+print(f"  Sharpe: {(eq_ret - 0.04) / eq_vol:.2f}")  # risk-free rate: 4%
 ```
 
 ## Monte Carlo Portfolio Simulation
@@ -366,9 +370,10 @@ def portfolio_metrics(returns_series: pd.Series, risk_free_rate: float = 0.04,
     sharpe = (ann_return - risk_free_rate) / ann_vol
 
     # Sortino ratio (uses downside deviation)
-    downside = returns_series[returns_series < daily_rf]
-    downside_std = downside.std() * np.sqrt(trading_days) if len(downside) > 0 else ann_vol
-    sortino = (ann_return - risk_free_rate) / downside_std
+    # Downside deviation: days above the target count as zero
+    shortfall = np.minimum(excess_returns, 0)
+    downside_dev = np.sqrt((shortfall ** 2).mean()) * np.sqrt(trading_days)
+    sortino = (ann_return - risk_free_rate) / downside_dev if downside_dev > 0 else np.inf
 
     # Maximum drawdown
     cum_returns = (1 + returns_series).cumprod()

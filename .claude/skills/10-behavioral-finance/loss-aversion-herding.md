@@ -34,10 +34,10 @@ def loss_aversion_checking_frequency():
     annual_return = 0.10
     annual_vol = 0.16
 
-    # Simulate 10 years of daily returns
+    # Simulate 100 years of daily returns
     daily_return = annual_return / 252
     daily_vol = annual_vol / np.sqrt(252)
-    daily_returns = np.random.normal(daily_return, daily_vol, 2520)
+    daily_returns = np.random.normal(daily_return, daily_vol, 25_200)
 
     frequencies = {
         "Daily": 1,
@@ -63,8 +63,8 @@ def loss_aversion_checking_frequency():
               f"({n_periods} observations)")
 
     print()
-    print("Key insight: The SAME market produces losses 47% of the time")
-    print("when checked daily, but only ~25% of the time when checked annually.")
+    print("Key insight: The SAME market produces losses 48% of the time")
+    print("when checked daily, but only ~27% of the time when checked annually.")
     print("More checking = more pain = more loss-averse behavior.")
 
 loss_aversion_checking_frequency()
@@ -244,7 +244,7 @@ def panic_selling_cost():
     # Simplified scenario
     initial_investment = 100_000
 
-    # Market scenario: drops 35%, then recovers fully over 2 years
+    # Market scenario: drops 35%, then recovers
     market_path = [1.0, 0.85, 0.65, 0.75, 0.85, 0.95, 1.05, 1.10]
     years = len(market_path) - 1
 
@@ -252,15 +252,11 @@ def panic_selling_cost():
     stay_invested = [initial_investment * p for p in market_path]
 
     # Investor B: panic sells at the bottom (period 2, down 35%)
-    # Then waits 2 years before re-entering
+    # Then keeps the money in cash until the end
     panic_sell = [initial_investment * p for p in market_path[:3]]
     cash_value = initial_investment * 0.65  # Sold at 35% loss
     for i in range(3, len(market_path)):
         panic_sell.append(cash_value)  # Sitting in cash
-
-    # Investor B re-enters at period 5 (market has partially recovered)
-    reenter_value = cash_value  # Only has what they sold for
-    # Miss the recovery
 
     print("PANIC SELLING: ILLUSTRATIVE SCENARIO")
     print("=" * 55)

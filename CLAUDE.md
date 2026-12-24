@@ -30,11 +30,11 @@ COL-F sits within the COL (CO for Learners) family:
 
 | Layer           | CO Definition                     | COL-F Implementation                                                                        |
 | --------------- | --------------------------------- | ----------------------------------------------------------------------------------------- |
-| L1 Intent       | Specialized agents with routing   | 24 agents across 5 categories                                                             |
-| L2 Context      | Institutional knowledge hierarchy | CLAUDE.md -> 13 rules -> 20 skill dirs -> workspace context                               |
-| L3 Guardrails   | Deterministic enforcement         | 5 hooks (citations, disclaimers, anti-amnesia)                                            |
-| L4 Instructions | Structured workflows with gates   | 6-phase workflow (analyze, plan, execute, review, learn, deliver) + 12 specialty commands |
-| L5 Learning     | Observe-capture-evolve pipeline   | session-end.js observation logging, /checkpoint review                                    |
+| L1 Intent       | Specialized agents with routing   | 26 agents                                                                                 |
+| L2 Context      | Institutional knowledge hierarchy | CLAUDE.md -> 15 rules -> 20 skill dirs -> workspace context                               |
+| L3 Guardrails   | Deterministic enforcement         | 7 hooks (citations, disclaimers, anti-amnesia, session)                                   |
+| L4 Instructions | Structured workflows with gates   | 23 commands in a 6-phase workflow (analyze, plan, execute, review, learn, deliver)        |
+| L5 Learning     | Observe-capture-evolve pipeline   | session-end.js observation logging, /learn review                                         |
 
 ## Absolute Directives
 
@@ -98,10 +98,12 @@ See `rules/academic-integrity.md` for disclosure requirements.
 | `/ws`        | Check project status anytime               |
 | `/wrapup`    | Save progress before ending a session      |
 | `/exam-prep` | Exam preparation plan                      |
+| `/journal`   | View, create or search journal entries     |
+| `/cc-audit`  | For maintainers: check the setup files     |
 
-**Workspace detection**: Hooks automatically detect the active workspace and inject context. `session-start.js` shows workspace status on session start. `user-prompt-rules-reminder.js` injects academic rules into Claude's context every turn (survives context compression).
+**Workspace detection**: Hooks automatically detect the active workspace and inject context. `session-start.js` gives Claude the workspace status at session start. `user-prompt-rules-reminder.js` injects academic rules into Claude's context every turn (survives context compression).
 
-**Session continuity**: Run `/wrapup` before ending a session to write `.session-notes`. The next session's startup reads these notes and shows workspace progress automatically.
+**Session continuity**: Run `/wrapup` before ending a session to write `.session-notes`. At the next start, a hook tells Claude to read these notes and gives the workspace progress.
 
 ## Rules Index
 
@@ -120,6 +122,8 @@ See `rules/academic-integrity.md` for disclosure requirements.
 | Version control                | `rules/git.md`                   | Global |
 | Complete your analysis         | `rules/no-stubs.md`              | Global |
 | Learning pedagogy              | `rules/learning-pedagogy.md`     | Global |
+| Project journal                | `rules/journal.md`               | Global |
+| Setup file quality             | `rules/cc-artifacts.md`          | Global |
 
 ## Agents
 
@@ -156,6 +160,7 @@ See `rules/academic-integrity.md` for disclosure requirements.
 
 - **todo-manager** -- Project task tracking
 - **gh-manager** -- GitHub issue/project management
+- **claude-code-architect**, **gold-standards-validator** (`agents/`) -- Maintenance of this setup
 
 ### Project-Specific (`agents/project/`)
 
@@ -187,6 +192,7 @@ For finance domain knowledge, see `.claude/skills/` -- organized by topic:
 | `17-exam-preparation`      | Study strategies, problem types, formula sheets                     |
 | `18-case-study-framework`  | Case analysis method, frameworks, DCF walkthrough                   |
 | `19-formula-reference`     | FNCE101, corporate finance, international finance, FMI, statistics  |
+| `project`                  | Current events analysis, teaching documents                         |
 
 ## Critical Patterns
 

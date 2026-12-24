@@ -8,7 +8,7 @@ How currencies are quoted, traded, and determined. Exchange rates are the prices
 
 **Base currency**: The currency being purchased (denominator). **Quote currency**: The currency being used to pay (numerator).
 
-**Important convention note**: Currency quotation conventions vary. "USD/EUR = 1.10" can mean different things depending on the convention used. In this guide, we use the convention where the quote tells you how much of the first currency you need to buy one unit of the second currency (i.e., price of the second currency in units of the first). Always clarify the convention when working with exchange rates.
+**Important convention note**: Currency quotation conventions vary. "USD/EUR = 1.10" can mean different things depending on the convention used. In this guide, we use the convention where the quote tells you how much of the first currency you need to buy one unit of the second currency (i.e., price of the second currency in units of the first). Always clarify the convention when working with exchange rates. Traders and data services usually write the pair in the opposite order: their EUR/USD = 1.10 also means that 1 euro costs 1.10 dollars.
 
 ## Spot vs. Forward Rates
 
@@ -61,12 +61,12 @@ This means 1 euro costs 0.8594 pounds, or equivalently, 1 pound buys 1/0.8594 = 
 
 If the actual market cross rate differs from the calculated cross rate, a risk-free profit opportunity exists (triangular arbitrage). In practice, these opportunities are fleeting and are quickly eliminated by high-frequency traders.
 
-**Example**: If the calculated EUR/GBP rate is 0.8594 but the market quotes 0.8700, you could:
+**Example**: If the calculated GBP/EUR rate is 0.8594 but the market quotes 0.8700, you could:
 1. Start with USD
 2. Buy EUR at USD/EUR = 1.10
-3. Sell EUR for GBP at the overpriced EUR/GBP = 0.8700
+3. Sell EUR for GBP at the overpriced GBP/EUR = 0.8700
 4. Sell GBP for USD at USD/GBP = 1.28
-5. If the round-trip yields more than you started with, you have an arbitrage profit.
+5. With $1,100,000 you buy EUR 1,000,000, sell them for GBP 870,000, and get $1,113,600. The arbitrage profit is $13,600.
 
 ## Bid-Ask Spread
 
@@ -147,11 +147,11 @@ Exchange rates are asset prices determined by the supply and demand for financia
 
 ## Practice Problems
 
-**Problem 1**: The USD/EUR spot rate is 1.0850 and the USD/JPY spot rate is 149.50. Calculate the JPY/EUR cross rate (yen per euro).
+**Problem 1**: The USD/EUR spot rate is 1.0850 and the JPY/USD spot rate is 149.50. Calculate the JPY/EUR cross rate (yen per euro).
 
 **Problem 2**: The USD/AUD spot rate is 0.6500 and the 180-day forward rate is 0.6550. Is the AUD at a forward premium or discount? Calculate the annualized forward premium/discount.
 
-**Problem 3**: A dealer quotes USD/CHF: Bid 0.8820 / Ask 0.8860. You need to convert $100,000 to Swiss francs and then back to dollars. How much do you lose to the bid-ask spread?
+**Problem 3**: A dealer quotes CHF/USD (francs per dollar): Bid 0.8820 / Ask 0.8860. You need to convert $100,000 to Swiss francs and then back to dollars. How much do you lose to the bid-ask spread?
 
 ## Key References
 

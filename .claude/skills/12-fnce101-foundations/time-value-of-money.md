@@ -135,15 +135,15 @@ A finite series of payments growing at rate g.
 
 PV = $60,000 x [1/(0.08 - 0.03)] x [1 - (1.03/1.08)^40]
 PV = $60,000 x 20 x [1 - (0.9537)^40]
-PV = $60,000 x 20 x [1 - 0.1504]
-PV = $60,000 x 20 x 0.8496
-PV = **$1,019,520**
+PV = $60,000 x 20 x [1 - 0.1502]
+PV = $60,000 x 20 x 0.8498
+PV = **$1,019,814**
 
 ## Solving for Unknown Variables
 
-The TVM framework has four variables (PV, FV, PMT, r, n). Given any four, you can solve for the fifth.
+The TVM framework has five variables (PV, FV, PMT, r, n). Given any four, you can solve for the fifth.
 
-### Solving for Rate (r)
+### Solving for Time (n)
 
 How long does it take to double your money at rate r?
 

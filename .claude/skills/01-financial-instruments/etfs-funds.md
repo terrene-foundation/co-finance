@@ -151,9 +151,10 @@ def tracking_difference(fund_returns: pd.Series, benchmark_returns: pd.Series) -
     bench_cumulative = (1 + benchmark_returns).prod() - 1
     return fund_cumulative - bench_cumulative
 
-# Compare SPY (ETF) vs ^GSPC (S&P 500 index)
-spy = yf.download("SPY", period="1y", auto_adjust=True)["Close"]
-spx = yf.download("^GSPC", period="1y", auto_adjust=True)["Close"]
+# Compare SPY (ETF) with the S&P 500 Total Return index (^SP500TR).
+# Adjusted SPY prices include dividends. The usual index ^GSPC does not.
+spy = yf.download("SPY", period="1y", auto_adjust=True)["Close"]["SPY"]
+spx = yf.download("^SP500TR", period="1y", auto_adjust=True)["Close"]["^SP500TR"]
 
 spy_returns = spy.pct_change().dropna()
 spx_returns = spx.pct_change().dropna()
@@ -207,12 +208,14 @@ import yfinance as yf
 import pandas as pd
 import numpy as np
 
-def compare_factor_etfs(tickers: list, period: str = "5y") -> pd.DataFrame:
+def compare_factor_etfs(tickers: list, period: str = "5y",
+                        risk_free_rate: float = 0.04) -> pd.DataFrame:
     """Compare performance metrics of factor ETFs.
 
     Args:
         tickers: List of ETF ticker symbols
         period: Historical period to analyze
+        risk_free_rate: Annual risk-free rate for the Sharpe ratio
 
     Returns:
         DataFrame with performance metrics
@@ -225,7 +228,7 @@ def compare_factor_etfs(tickers: list, period: str = "5y") -> pd.DataFrame:
         ret = returns[ticker]
         ann_return = (1 + ret.mean()) ** 252 - 1
         ann_vol = ret.std() * np.sqrt(252)
-        sharpe = ann_return / ann_vol if ann_vol > 0 else 0
+        sharpe = (ann_return - risk_free_rate) / ann_vol if ann_vol > 0 else 0
         max_dd = (data[ticker] / data[ticker].cummax() - 1).min()
 
         etf_info = yf.Ticker(ticker).info

@@ -34,10 +34,10 @@ Based on the assignment type and topic, engage the appropriate agents:
 | Assignment Type | Primary Agent | Supporting Agent |
 |---|---|---|
 | Essay / research paper | **academic-writer** | **research-assistant** |
-| Financial calculation | Appropriate **course tutor** | **quantitative-analyst** |
+| Financial calculation | Appropriate **course tutor** | **coursework-analyst** |
 | Case study analysis | **case-study-analyst** | **academic-writer** |
-| Financial model (DCF, valuation) | **financial-engineer** | **corporate-finance-tutor** |
-| Portfolio analysis | **quantitative-analyst** | **fmi-tutor** |
+| Financial model (DCF, valuation) | **valuation-specialist** | **corporate-finance-tutor** |
+| Portfolio analysis | **coursework-analyst** | **fmi-tutor** |
 | Policy brief | **academic-writer** | **international-finance-tutor** |
 | Presentation | **presentation-designer** | Appropriate **course tutor** |
 
@@ -59,7 +59,7 @@ For each section of the assignment:
 1. **Explain what the section needs to accomplish** — relate to the rubric if available
 2. **Provide a framework or approach** — how to think about this section
 3. **Offer examples of strong and weak responses** — show the difference between description and analysis
-4. **Check their draft** — review what the student writes and suggest improvements
+4. **Check their draft** — review what the student writes and suggest improvements. If a workspace is active, the draft goes in `workspaces/<project>/03-drafts/`
 5. **Verify accuracy** — for calculations, check the math; for claims, check the evidence
 
 ### Step 5 — Review and Polish
@@ -87,7 +87,7 @@ Once all sections are drafted:
 - **academic-writer** — Structure, argument development, prose coaching
 - Appropriate **course tutor** — Domain expertise for the assignment topic
 - **citation-specialist** — Citation formatting and reference checking
-- **quantitative-analyst** — Verify financial calculations
+- **coursework-analyst** — Verify financial calculations
 - **case-study-analyst** — Framework application for case study assignments
 
 ## Skill References

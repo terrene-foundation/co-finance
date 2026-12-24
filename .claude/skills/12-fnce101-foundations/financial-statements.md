@@ -129,7 +129,9 @@ Tracks actual cash inflows and outflows, organized into three activities.
 
 The cash available to all investors (both debt and equity holders) after maintaining the business.
 
-> **Free Cash Flow (FCFF) = Cash from Operations - Capital Expenditures**
+> **Free Cash Flow (FCFF) = Cash from Operations + Interest x (1 - Tax Rate) - Capital Expenditures**
+
+Cash from operations starts from net income, so interest is already subtracted. FCFF belongs to lenders and shareholders together. For this reason, we add the after-tax interest back.
 
 Or from the income statement:
 
@@ -147,10 +149,13 @@ Or from the income statement:
 | - Increase in Inventory | ($30M) |
 | + Increase in Accounts Payable | $40M |
 | = **Cash from Operations** | **$797.5M** |
+| + Interest x (1 - Tax Rate) = $150M x (1 - 25%) | $112.5M |
 | - Capital Expenditures | ($300M) |
-| = **Free Cash Flow** | **$497.5M** |
+| = **Free Cash Flow (FCFF)** | **$610.0M** |
 
-**Interpretation**: Although net income was $637.5M, the company generated $497.5M in actual free cash flow after reinvesting in the business.
+**Check with the second formula**: EBIT x (1 - Tax Rate) + Depreciation - CapEx - Change in NWC = $1,000M x 0.75 + $200M - $300M - $40M = **$610.0M**. Both formulas give the same result.
+
+**Interpretation**: Net income was $637.5M. After investing in the business, the company had $610.0M of free cash flow for lenders and shareholders together. After the after-tax interest of $112.5M, $497.5M is left for debt repayment and for shareholders.
 
 ## Financial Ratio Analysis
 

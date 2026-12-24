@@ -24,12 +24,13 @@ This plugin implements **COL-F** (Cognitive Orchestration for Finance): AI-assis
 | `/co-finance:analyze`    | Research a topic deeply                                              |
 | `/co-finance:todos`      | Plan deliverables; stops for approval                                |
 | `/co-finance:assignment` | Work through a course assignment                                     |
-| `/co-finance:redteam`    | Stress-test arguments                                                |
+| `/co-finance:challenge`  | Stress-test your work; saves the final version                       |
+| `/co-finance:redteam`    | Stress-test arguments with a team of agents                          |
 | `/co-finance:learn`      | Extract knowledge into .claude/ artifacts (Phase 05)                 |
 | `/co-finance:deliver`    | Package and ship final deliverable (Phase 06)                        |
 | `/co-finance:ws`         | Project status dashboard                                             |
 | `/co-finance:wrapup`     | Save progress before ending a session                                |
-| `/co-finance:checkpoint` | Review learning progress                                             |
+| `/co-finance:journal`    | View, create or search journal entries                               |
 
 ### Academic Skills
 
@@ -46,7 +47,6 @@ This plugin implements **COL-F** (Cognitive Orchestration for Finance): AI-assis
 | `/co-finance:case`      | Case study analysis                 |
 | `/co-finance:formula`   | Formula quick reference             |
 | `/co-finance:review`    | Peer review of your writing         |
-| `/co-finance:evolve`    | Review and improve learned patterns |
 
 ## Agents
 

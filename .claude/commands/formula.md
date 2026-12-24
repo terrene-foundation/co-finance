@@ -121,10 +121,10 @@ Follow with one worked example that uses multiple formulas together.
 ## Agent Team
 
 - Appropriate **course tutor** — Domain expertise and formula verification
-- **quantitative-analyst** — Verify mathematical accuracy
-- **financial-literacy-expert** — Plain-language description of when to use each formula
+- **coursework-analyst** — Verify mathematical accuracy
+- **concept-explainer** — Plain-language description of when to use each formula
 
 ## Skill References
 
-- `19-formula-reference/` — Formula reference data (if populated)
+- `19-formula-reference/` — Formula reference data
 - Relevant domain module from `.claude/skills/` based on the formula's subject area

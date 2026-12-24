@@ -60,9 +60,9 @@ Using the same cash flows as the NPV example above:
 
 0 = -500,000 + 150,000/(1+IRR)^1 + 180,000/(1+IRR)^2 + 200,000/(1+IRR)^3 + 150,000/(1+IRR)^4
 
-Solving iteratively (or with a financial calculator), IRR = **12.8%**
+Solving iteratively (or with a financial calculator), IRR = **13.4%**
 
-Since 12.8% > 10% (WACC), the project should be accepted -- consistent with the positive NPV result.
+Since 13.4% > 10% (WACC), the project should be accepted -- consistent with the positive NPV result.
 
 ### When IRR Fails
 
@@ -72,7 +72,7 @@ IRR has several well-known problems:
 
 2. **Mutually exclusive projects**: IRR can rank projects incorrectly when projects differ in scale or timing. A project with IRR of 50% on a $1,000 investment creates less value than a project with IRR of 20% on a $1,000,000 investment.
 
-3. **Non-conventional cash flows**: IRR assumes intermediate cash flows can be reinvested at the IRR itself, which is often unrealistic.
+3. **Reinvestment assumption**: IRR assumes intermediate cash flows can be reinvested at the IRR itself, which is often unrealistic.
 
 **Solution**: When IRR gives ambiguous results, always defer to NPV.
 
@@ -123,7 +123,7 @@ PV of future cash flows = 136,364 + 148,760 + 150,263 + 102,452 = $537,839
 
 PI = 537,839 / 500,000 = **1.076**
 
-Since PI > 1, accept the project. A PI of 1.076 means every dollar invested generates $1.076 in present value -- a 7.6% return above the required return.
+Since PI > 1, accept the project. A PI of 1.076 means every dollar invested generates $1.076 in present value -- the NPV is 7.6% of the investment.
 
 **When PI is most useful**: Capital rationing -- when the firm has more good projects than it can fund. Rank projects by PI to maximize total NPV per dollar invested.
 

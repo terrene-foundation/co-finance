@@ -1,5 +1,5 @@
 ---
-name: challenge
+name: redteam
 description: "Stress-test your arguments and analysis from a critical perspective"
 ---
 
@@ -14,15 +14,15 @@ Review the feedback and decide how to respond to it. Not every critique requires
 ## Workspace Resolution
 
 1. If `$ARGUMENTS` specifies a project name, use `workspaces/$ARGUMENTS/`
-2. Otherwise, use the most recently modified directory under `workspaces/` (excluding `instructions/`)
+2. Otherwise, use the most recently modified directory under `workspaces/` (excluding `_template/`)
 3. If no workspace exists, ask the student to create one first
 4. Read all files in `workspaces/<project>/briefs/` for student context (assignment requirements, rubric, professor's expectations)
 
 ## Phase Check
 
 - Verify that drafts exist in the workspace to review
-- Read `workspaces/<project>/03-structure/` for the intended argument structure
-- Feedback goes into `workspaces/<project>/04-feedback/`
+- Read `workspaces/<project>/02-outline/` for the intended argument structure
+- Feedback goes into `workspaces/<project>/04-review/`
 - If significant gaps are found, document them and suggest revisions (use `/assignment` or `/thesis` to address)
 
 ## Workflow
@@ -95,10 +95,10 @@ Deploy these agents as a challenge team:
 
 **Domain specialists (deploy based on the topic):**
 
-- **quantitative-analyst** — Challenge methodology and calculations for quantitative work
-- **financial-engineer** — Challenge valuation models, pricing assumptions, financial modeling
-- **regulatory-compliance** — Check disclaimer requirements for any investment-related content
-- **curriculum-designer** — Evaluate whether the work meets the learning objectives of the course
+- **coursework-analyst** — Challenge methodology and calculations for quantitative work
+- **valuation-specialist** — Challenge valuation models, pricing assumptions, financial modeling
+- **regulatory-context** — Check disclaimer requirements for any investment-related content
+- **assignment-analyst** — Evaluate whether the work meets the learning objectives of the course
 
 **Course-specific tutors (deploy based on subject area):**
 

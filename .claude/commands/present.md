@@ -119,7 +119,7 @@ If Canva is not available, suggest the student use the outline to build slides i
 
 - **presentation-designer** — Slide structure, visual design, delivery coaching
 - Appropriate **course tutor** — Domain expertise for the presentation topic
-- **financial-literacy-expert** — Plain-language explanations for audience accessibility
+- **concept-explainer** — Plain-language explanations for audience accessibility
 - **citation-specialist** — Reference formatting for the references slide
 
 ## Skill References

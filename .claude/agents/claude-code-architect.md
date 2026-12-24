@@ -173,13 +173,10 @@ When auditing artifacts, evaluate on four dimensions:
 
 ## Related Agents
 
-- **intermediate-reviewer** — General code/artifact review (hand off for non-CC-specific review)
+- **peer-reviewer** — General code/artifact review (hand off for non-CC-specific review)
 - **gold-standards-validator** — Terrene naming, licensing compliance
-- **co-expert** — CO methodology questions (principles, layers)
-- **coc-expert** — COC methodology questions (five-layer implementation)
 
 ## Full Documentation
 
-- `.claude/skills/30-claude-code-patterns/` — CC architecture reference
-- `.claude/guides/claude-code/13-agentic-architecture.md` through `16-context-reliability.md` — Architect-level patterns
-- `.claude/guides/co-setup/03-creating-components.md` — Component creation guide
+- `.claude/rules/cc-artifacts.md` — Quality rules for agents, skills, rules, commands and hooks
+- `.claude/guides/claude-code/` — Guide to this setup

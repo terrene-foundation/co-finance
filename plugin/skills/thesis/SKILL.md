@@ -15,7 +15,7 @@ If `$ARGUMENTS` is empty, ask the student: "What is your thesis or paper about? 
 
 ## Workspace Resolution
 
-1. If a workspace is active, output goes to `workspaces/<project>/thesis/`
+1. If a workspace is active, output goes to `workspaces/<project>/02-outline/`
 2. Otherwise, present the output directly to the student
 
 ## Workflow
@@ -128,11 +128,11 @@ Include milestones and checkpoints for advisor review.
 ## Output
 
 If writing to workspace, create these files:
-- `thesis/01-research-question.md` — Refined question with justification
-- `thesis/02-outline.md` — Section-by-section structure with purpose statements
-- `thesis/03-methodology.md` — Recommended methods with rationale
-- `thesis/04-literature-plan.md` — Key sources and thematic clusters
-- `thesis/05-writing-schedule.md` — Week-by-week plan with milestones
+- `02-outline/01-research-question.md` — Refined question with justification
+- `02-outline/02-outline.md` — Section-by-section structure with purpose statements
+- `02-outline/03-methodology.md` — Recommended methods with rationale
+- `02-outline/04-literature-plan.md` — Key sources and thematic clusters
+- `02-outline/05-writing-schedule.md` — Week-by-week plan with milestones
 
 ## Agent Team
 

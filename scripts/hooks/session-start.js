@@ -34,14 +34,31 @@ const {
   getSessionNotes,
 } = require("./lib/workspace-utils");
 
+// Timeout fallback — prevents hanging the Claude Code session
+const TIMEOUT_MS = 10000;
+const timeout = setTimeout(() => {
+  console.log(JSON.stringify({ continue: true }));
+  process.exit(1);
+}, TIMEOUT_MS);
+
 let input = "";
 process.stdin.setEncoding("utf8");
 process.stdin.on("data", (chunk) => (input += chunk));
 process.stdin.on("end", () => {
+  clearTimeout(timeout);
   try {
     const data = JSON.parse(input);
-    initializeSession(data);
-    console.log(JSON.stringify({ continue: true }));
+    const lines = initializeSession(data);
+    // Claude reads additionalContext, not stderr
+    console.log(
+      JSON.stringify({
+        continue: true,
+        hookSpecificOutput: {
+          hookEventName: "SessionStart",
+          additionalContext: lines.join("\n"),
+        },
+      }),
+    );
     process.exit(0);
   } catch (error) {
     console.error(`[HOOK ERROR] ${error.message}`);
@@ -51,6 +68,7 @@ process.stdin.on("end", () => {
 });
 
 function initializeSession(data) {
+  const lines = []; // context for Claude
   const session_id = (data.session_id || "unknown").replace(
     /[^a-zA-Z0-9_-]/g,
     "_",
@@ -71,7 +89,7 @@ function initializeSession(data) {
   // ── .env provision ────────────────────────────────────────────────────
   const envResult = ensureEnvFile(cwd);
   if (envResult.created) {
-    console.error(
+    lines.push(
       `[SETUP] Created .env from ${envResult.source}. Add your data API keys if needed (e.g., FRED_API_KEY).`,
     );
   }
@@ -118,19 +136,21 @@ function initializeSession(data) {
     }
   } catch {}
 
-  // ── Output workspace status (human-facing, stderr only) ──────────────
+  // ── Workspace status and session notes ───────────────────────────────
   try {
     const ws = detectActiveWorkspace(cwd);
     if (ws) {
       const phase = derivePhase(ws.path, cwd);
       const todos = getTodoProgress(ws.path);
       const notes = getSessionNotes(ws.path);
-      console.error(
+      lines.push(
         `[WORKSPACE] ${ws.name} | Phase: ${phase} | Todos: ${todos.active} active / ${todos.completed} done`,
       );
       if (notes) {
-        const staleTag = notes.stale ? " (stale)" : "";
-        console.error(`[WORKSPACE] Session notes${staleTag}: ${notes.age}`);
+        const staleTag = notes.stale ? " (old: check them before you use them)" : "";
+        lines.push(
+          `[SESSION-NOTES] Read workspaces/${ws.name}/.session-notes before you start. Updated ${notes.age}${staleTag}.`,
+        );
       }
     }
   } catch {}
@@ -145,20 +165,12 @@ function initializeSession(data) {
       discovery.validations.push({ ...entry, status: "MISSING_KEY" });
     }
     const summary = buildCompactSummary(env, discovery);
-    console.error(`[DATA] ${summary}`);
-
-    // Detail each API key status
-    for (const entry of apiKeyStatus.configured) {
-      console.error(`[DATA]   ✓ ${entry.provider} key configured (${entry.key})`);
-    }
-    for (const entry of apiKeyStatus.missing) {
-      console.error(`[DATA]   ✗ ${entry.provider} key not set (${entry.key})`);
-    }
+    lines.push(`[DATA] ${summary}`);
   } else {
-    console.error(
-      "[DATA] No .env file found. Data API keys not configured.",
-    );
+    lines.push("[DATA] No .env file found. Data API keys not configured.");
   }
+
+  return lines;
 }
 
 /**

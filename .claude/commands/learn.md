@@ -1,67 +1,104 @@
-# /learn - Learning System Status
+---
+name: learn
+description: "Phase 05 — Extract knowledge from completed work into .claude/ artifacts"
+---
+
+# /learn - Knowledge Extraction (Phase 05)
 
 ## Purpose
 
-View the learning digest and codification history. The learning system captures meaningful signals (user corrections, rule violations, session accomplishments, journal decisions) and feeds them into `/codify` for integration into real artifacts.
+After Phase 04 (Review) has produced finalized output, extract reusable knowledge — patterns, insights, techniques, and preferences — into `.claude/` artifacts so future sessions benefit from what was learned. This is the bridge between "work done" and "knowledge retained."
+
+**Key principle**: Knowledge extraction output goes INTO `.claude/` artifacts (rules, skills), not into the workspace. Human approval is required before any artifact is created or modified.
+
+## Arguments
+
+`$ARGUMENTS` is parsed as the subcommand:
+
+- No arguments → show learning status and suggest extraction candidates
+- `stats` → show detailed observation statistics
+- `analyze` → analyze the current workspace for extractable patterns
+- `extract` → propose knowledge artifacts from the completed work (requires approval)
+- `list` → list all learned artifacts from this project
 
 ## Quick Reference
 
-| Command        | Action                                    |
-| -------------- | ----------------------------------------- |
-| `/learn`       | Show learning digest summary              |
-| `/learn stats` | Show observation statistics and breakdown |
+| Command          | Action                                              |
+| ---------------- | --------------------------------------------------- |
+| `/learn`         | Show learning status and extraction candidates      |
+| `/learn stats`   | Show detailed observation statistics                |
+| `/learn analyze` | Analyze workspace for extractable patterns          |
+| `/learn extract` | Propose knowledge artifacts (human approval needed) |
+| `/learn list`    | List all learned artifacts from this project        |
 
-## Usage
+## Workflow
 
-### View Learning Digest
+### Step 1 — Review Completed Work
 
-Read `.claude/learning/learning-digest.json` and present:
+Read all finalized output from the workspace (drafts, analyses, feedback addressed). Identify:
 
-1. **Corrections** — Times the user pushed back or redirected. These are the most valuable signals — each represents a gap in the current artifacts.
-2. **Error patterns** — Recurring rule violations (which rules are being violated most?).
-3. **Accomplishments** — What was completed in recent sessions.
-4. **Decisions** — Journal entries (DECISION, DISCOVERY, TRADE-OFF) that may need codification.
-5. **Active frameworks** — Which Kailash frameworks are in use.
+- **Recurring patterns**: Research approaches, analytical frameworks, or citation styles that worked well
+- **Error-fix pairs**: Mistakes caught during review and how they were corrected
+- **Student preferences**: Formatting choices, argument styles, source preferences
+- **Domain insights**: Finance concepts, formulas, or frameworks that were central to the work
+- **Process improvements**: Workflow adjustments that made the project more efficient
 
-### View Codification History
+### Step 2 — Propose Artifacts
 
-Read `.claude/learning/learning-codified.json` to see what `/codify` has already processed from the digest.
+For each extractable insight, propose a specific `.claude/` artifact:
 
-### View Stats
+- **Rule addition**: A new rule or rule refinement (e.g., "always include risk disclosures with portfolio analysis")
+- **Skill enhancement**: Additional reference material for an existing skill directory
+- **Command improvement**: Suggestions for improving existing commands based on how they were used
 
-```bash
-node scripts/learning/digest-builder.js --stats
-```
+Present each proposal clearly:
 
-## How It Works
+- What was learned
+- Where it would go (which file or directory)
+- Why it matters for future work
+- The specific content to add
 
-1. **Hooks capture signals** — User corrections (UserPromptSubmit), rule violations (PostToolUse), session accomplishments (SessionEnd), journal decisions (SessionEnd). Pure file I/O, no LLM.
-2. **Digest builder aggregates** — At session end, observations are summarized into `learning-digest.json`. Pure aggregation, no pattern matching or confidence scores.
-3. **/codify does the thinking** — When `/codify` runs, the LLM reads the digest, journals, and session notes. It decides what to codify into real rules, skills, or agents. No intermediate staging — changes go directly into canonical artifact locations.
+### Step 3 — Human Approval Gate
 
-## File Locations
+**This step is mandatory.** Present all proposals to the student and ask:
 
-```
-<project>/.claude/learning/
-  observations.jsonl        # Raw observations (capped at 500, auto-archived)
-  observations.archive/     # Archived observations
-  learning-digest.json      # Structured summary for /codify
-  learning-codified.json    # What /codify has already processed
-```
+- "Do you want to keep this insight for future sessions?"
+- "Does this accurately reflect what you learned?"
+- "Should anything be changed before saving?"
 
-## Observation Types
+Only create or modify `.claude/` artifacts after explicit approval.
 
-| Type                     | Source                          | What It Captures                         |
-| ------------------------ | ------------------------------- | ---------------------------------------- |
-| `user_correction`        | UserPromptSubmit hook           | User pushed back or redirected approach  |
-| `rule_violation`         | PostToolUse (validate-workflow) | Specific rule violated in code           |
-| `session_accomplishment` | SessionEnd hook                 | What was completed (from .session-notes) |
-| `decision_reference`     | SessionEnd hook                 | Journal entries created this session     |
-| `workflow_pattern`       | PostToolUse (validate-workflow) | Node types and structure in user code    |
-| `framework_selection`    | PostToolUse (validate-workflow) | Which Kailash framework is being used    |
+### Step 4 — Write Approved Artifacts
 
-## Related
+For each approved proposal:
 
-- `/codify` — Consumes the digest and codifies findings into artifacts
-- `/journal` — Creates DECISION/DISCOVERY entries that feed into learning
-- `/wrapup` — Writes session notes that feed into accomplishments
+1. Write the artifact to the appropriate `.claude/` location
+2. Confirm what was created and where
+3. Explain how it will help in future sessions
+
+## What Gets Extracted (and Where)
+
+| Learning Type       | Destination                           | Example                                |
+| ------------------- | ------------------------------------- | -------------------------------------- |
+| Research pattern    | `.claude/rules/research-style.md` (new or existing) | "Student prefers FRED for macro data" |
+| Writing preference  | `.claude/rules/citation-style.md` (new or existing) | "Use APA 7th with specific formatting" |
+| Error pattern       | New rule or skill section             | "Always verify formula citations"      |
+| Domain knowledge    | `.claude/skills/` (relevant module)   | New formula reference or concept note  |
+| Process improvement | `.claude/commands/` (suggestion only) | Workflow adjustment recommendation     |
+
+## Critical Rules
+
+1. **Human approval required** — Never write to `.claude/` without explicit student approval
+2. **Output goes to .claude/, not workspace** — The learn phase produces artifacts, not deliverables
+3. **Phase 04 must be complete** — Do not run `/learn` before review is finished
+4. **Additive only** — Never delete existing artifacts; add to or refine them
+5. **Explain in plain language** — The student decides what to keep based on understanding, not technical detail
+
+## Related Commands
+
+- `/challenge` / `/review` / `/redteam` — Phase 04 (Review) — must complete before Learn
+- `/deliver` — Phase 06 (Deliver) — package and ship after learning is captured
+
+## Skill Reference
+
+For `/learn stats`, run `node scripts/learning/digest-builder.js --stats` (Claude Code only; the Cowork plugin has no scripts). The other subcommands need no script. If `.claude/learning/learning-digest.json` exists, read it too: it lists corrections and decisions from earlier sessions.

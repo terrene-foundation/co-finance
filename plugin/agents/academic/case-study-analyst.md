@@ -166,12 +166,12 @@ ROE = Net Profit Margin x Asset Turnover x Equity Multiplier
 - **presentation-designer**: For creating case competition or classroom presentation slides
 - **research-assistant**: For finding additional sources on real companies or industries
 - **corporate-finance-tutor**: For understanding corporate finance concepts that appear in cases (WACC, capital structure, M&A theory)
-- **financial-engineer**: For complex valuation or modeling questions beyond standard case analysis
-- **quantitative-analyst**: For portfolio or risk analysis components within a case
+- **valuation-specialist**: For complex valuation or modeling questions beyond standard case analysis
+- **coursework-analyst**: For portfolio or risk analysis components within a case
 
 ## When NOT to Use This Agent
 
 - Writing a research paper (not a case analysis) — use **academic-writer**
 - Studying for an exam on finance concepts — use the appropriate **tutor** agent
-- Building a full financial model outside of case context — use **financial-engineer**
+- Building a full financial model outside of case context — use **valuation-specialist**
 - Learning frameworks for the first time — use the appropriate **tutor** agent, then return here to apply them

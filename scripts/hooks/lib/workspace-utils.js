@@ -20,7 +20,7 @@ function detectActiveWorkspace(cwd) {
   try {
     const entries = fs.readdirSync(wsDir, { withFileTypes: true });
     const projects = entries
-      .filter((e) => e.isDirectory() && e.name !== "instructions")
+      .filter((e) => e.isDirectory() && e.name !== "_template")
       .map((e) => {
         const fullPath = path.join(wsDir, e.name);
         try {
@@ -45,7 +45,7 @@ function detectActiveWorkspace(cwd) {
  * Derive the current phase from workspace filesystem state.
  *
  * Academic phases (evaluated in reverse order — latest phase takes priority):
- * - Has 05-final/ with files -> "05-final"
+ * - Has 05-output/ with files -> "05-output"
  * - Has 04-review/ with files -> "04-review"
  * - Has 03-drafts/ with files OR todos/completed/ with files -> "03-drafting"
  * - Has todos/active/ with files -> "02-planning"
@@ -58,9 +58,9 @@ function detectActiveWorkspace(cwd) {
  * @returns {string} Phase identifier
  */
 function derivePhase(workspacePath, cwd) {
-  // Check for phase 05 artifacts (final submission)
-  if (dirHasFiles(path.join(workspacePath, "05-final"))) {
-    return "05-final";
+  // Check for phase 05 artifacts (final output)
+  if (dirHasFiles(path.join(workspacePath, "05-output"))) {
+    return "05-output";
   }
 
   // Check for phase 04 artifacts (review/revision)

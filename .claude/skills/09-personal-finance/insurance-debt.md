@@ -234,11 +234,11 @@ def debt_snowball(debts, monthly_budget):
     return month, total_interest
 
 
-# Compare both methods with the same debts
+# Compare both methods (here the student loan is small, so the order differs)
 debts = [
     {"name": "Credit Card", "balance": 5_000, "rate": 0.22, "min_payment": 150},
     {"name": "Car Loan", "balance": 15_000, "rate": 0.06, "min_payment": 300},
-    {"name": "Student Loan", "balance": 25_000, "rate": 0.05, "min_payment": 250},
+    {"name": "Student Loan", "balance": 4_000, "rate": 0.05, "min_payment": 100},
 ]
 
 print("METHOD 1: AVALANCHE (highest rate first)")
@@ -328,7 +328,7 @@ Common guidelines (rules of thumb, not absolute rules):
 
 2. **Over-insuring**: Buying whole life insurance when term life meets your needs, or insuring things that are affordable to replace.
 
-3. **Minimum payments only**: Making only minimum payments on credit cards means most of your payment goes to interest. A $5,000 balance at 22% APR with minimum payments takes 20+ years to pay off.
+3. **Minimum payments only**: Making only minimum payments on credit cards means most of your payment goes to interest. Example: a $5,000 balance at 22% APR, with a minimum payment of 1% of the balance plus interest (at least $25). It takes about 19 years to pay off and costs about $8,000 in interest.
 
 4. **Ignoring the interest rate**: Focusing on monthly payment instead of total cost. A longer loan term means a lower monthly payment but much more total interest.
 
